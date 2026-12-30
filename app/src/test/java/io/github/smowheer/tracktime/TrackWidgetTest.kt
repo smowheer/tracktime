@@ -1,0 +1,170 @@
+package io.github.smowheer.tracktime
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.os.Looper
+import android.os.SystemClock
+import android.view.View
+import android.widget.Chronometer
+import android.widget.FrameLayout
+import android.widget.TextView
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.time.Instant
+import java.time.ZoneOffset
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [26, 35])
+class TrackWidgetTest {
+    private lateinit var context: Context
+    private lateinit var store: TimeStore
+
+    private val noon = Instant.parse("2026-12-30T12:00:00Z").toEpochMilli()
+    private val hour = 3_600_000L
+
+    @Before
+    fun setUp() {
+        context = RuntimeEnvironment.getApplication()
+        store = TimeStore(context)
+    }
+
+    /** Draws the widget the way a launcher does. */
+    private fun widget(): View = TrackWidget.render(context).apply(context, FrameLayout(context))
+
+    /**
+     * Clicks a button in the drawn widget, then delivers the broadcast it sent to the receiver that
+     * the manifest declares for it. Robolectric does not do that last step for manifest receivers.
+     */
+    private fun press(button: Int) {
+        val app = shadowOf(RuntimeEnvironment.getApplication())
+        app.clearBroadcastIntents()
+        widget().findViewById<View>(button).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        val sent = app.broadcastIntents.single()
+        val receiver = context.packageManager.queryBroadcastReceivers(sent, 0).single().activityInfo.name
+        (Class.forName(receiver).getDeclaredConstructor().newInstance() as BroadcastReceiver)
+            .onReceive(context, sent)
+    }
+
+    @Test
+    fun `same button starts and stops`() {
+        press(R.id.button_0)
+        assertEquals(0, store.running()?.tracker)
+        press(R.id.button_0)
+        assertNull(store.running())
+        assertEquals(listOf(0), store.sessions().map { it.tracker })
+    }
+
+    @Test
+    fun `second button works on its own and switches from the first`() {
+        press(R.id.button_0)
+        press(R.id.button_1)
+        assertEquals(1, store.running()?.tracker)
+        assertEquals(listOf(0), store.sessions().map { it.tracker })
+        press(R.id.button_1)
+        assertNull(store.running())
+        assertEquals(listOf(0, 1), store.sessions().map { it.tracker })
+    }
+
+    @Test
+    fun `running button shows the elapsed time and the other does not`() {
+        store.toggle(1, System.currentTimeMillis() - hour)
+        val view = widget()
+        val timer = view.findViewById<Chronometer>(R.id.timer_1)
+        assertEquals(View.VISIBLE, timer.visibility)
+        assertTrue(SystemClock.elapsedRealtime() - timer.base in hour..hour + 5_000)
+        assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
+        assertEquals("Today 0:00", view.findViewById<TextView>(R.id.today_0).text.toString())
+    }
+
+    @Test
+    fun `names appear on the buttons and blank falls back to the default`() {
+        store.setNames(listOf("Bakery", "  "))
+        val view = widget()
+        assertEquals("Bakery", view.findViewById<TextView>(R.id.name_0).text.toString())
+        assertEquals("Employer 2", view.findViewById<TextView>(R.id.name_1).text.toString())
+    }
+
+    @Test
+    fun `switching leaves no gap between sessions`() {
+        store.toggle(0, noon)
+        store.toggle(1, noon + hour)
+        assertEquals(listOf(Session(0, noon, noon + hour)), store.sessions())
+        assertEquals(Running(1, noon + hour), store.running())
+    }
+
+    @Test
+    fun `today counts only time after midnight`() {
+        store.toggle(0, noon - 13 * hour) // 23:00 the day before
+        store.toggle(0, noon - 10 * hour) // 02:00
+        store.toggle(0, noon - hour)
+        store.toggle(0, noon)
+        assertEquals(3 * hour, store.todayMillis(0, noon, ZoneOffset.UTC))
+        assertEquals(0, store.todayMillis(1, noon, ZoneOffset.UTC))
+    }
+
+    @Test
+    fun `clock set back never gives a negative session`() {
+        store.toggle(0, noon)
+        store.toggle(0, noon - hour)
+        assertEquals(0, store.sessions().single().let { it.end - it.start })
+    }
+
+    @Test
+    fun `today's time can be hidden`() {
+        store.showToday = false
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.today_0).visibility)
+    }
+
+    @Test
+    fun `buttons start with different colors and keep a chosen one`() {
+        assertEquals(listOf(ButtonColor.GREEN, ButtonColor.BLUE), listOf(store.color(0), store.color(1)))
+        store.setColor(1, ButtonColor.RED)
+        assertEquals(listOf(ButtonColor.GREEN, ButtonColor.RED), listOf(store.color(0), store.color(1)))
+    }
+
+    @Test
+    fun `deleting times stops the timer and keeps the names`() {
+        store.setNames(listOf("Bakery", "Shop"))
+        store.toggle(0, noon)
+        store.toggle(1, noon + hour)
+        store.deleteTimes()
+        assertNull(store.running())
+        assertEquals(emptyList<Session>(), store.sessions())
+        assertEquals("Shop", store.name(1))
+    }
+
+    @Test
+    fun `times saved by version 0_1 still load after the app restarts`() {
+        // What Android reads back when the saved text ended with a line break.
+        val saved = "0,$noon,${noon + hour}\n    1,$noon,${noon + hour}\n    "
+        context.getSharedPreferences("tracktime", Context.MODE_PRIVATE).edit().putString("sessions", saved).commit()
+        val old = listOf(Session(0, noon, noon + hour), Session(1, noon, noon + hour))
+        assertEquals(old, store.sessions())
+        widget()
+        store.toggle(0, noon + 2 * hour)
+        store.toggle(0, noon + 3 * hour)
+        assertEquals(old + Session(0, noon + 2 * hour, noon + 3 * hour), store.sessions())
+    }
+
+    @Test
+    fun `saved times never end with a line break`() {
+        store.toggle(0, noon)
+        store.toggle(0, noon + hour)
+        val prefs = context.getSharedPreferences("tracktime", Context.MODE_PRIVATE)
+        assertEquals("0,$noon,${noon + hour}", prefs.getString("sessions", null))
+    }
+
+    @Test
+    fun `hours are formatted`() {
+        assertEquals("3:05", formatHours(3 * hour + 5 * 60_000 + 59_000))
+    }
+}
