@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
-            android:text="@string/names_title"
+            android:text="@string/buttons_title"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -30,6 +30,13 @@
             android:maxLength="40"
             android:minHeight="48dp" />
 
+        <LinearLayout
+            android:id="@+id/colors_0"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal" />
+
         <EditText
             android:id="@+id/edit_name_1"
             android:layout_width="match_parent"
@@ -39,6 +46,21 @@
             android:inputType="textCapWords"
             android:maxLength="40"
             android:minHeight="48dp" />
+
+        <LinearLayout
+            android:id="@+id/colors_1"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal" />
+
+        <Switch
+            android:id="@+id/show_today"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/show_today"
+            android:textSize="16sp" />
 
         <Button
             android:id="@+id/add_widget"
@@ -61,5 +83,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/delete_times"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/delete_times" />
     </LinearLayout>
 </ScrollView>

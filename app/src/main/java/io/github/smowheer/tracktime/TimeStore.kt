@@ -10,7 +10,17 @@ data class Session(val tracker: Int, val start: Long, val end: Long)
 /** The tracker that is running now, and since when. */
 data class Running(val tracker: Int, val start: Long)
 
-/** Keeps the two names, the running timer and all finished sessions on the device. */
+/** Colors for a running button. The position is saved, so only add new ones at the end. */
+enum class ButtonColor(val color: Int, val background: Int) {
+    GREEN(R.color.green, R.drawable.button_green),
+    BLUE(R.color.blue, R.drawable.button_blue),
+    PURPLE(R.color.purple, R.drawable.button_purple),
+    RED(R.color.red, R.drawable.button_red),
+    TEAL(R.color.teal, R.drawable.button_teal),
+    ORANGE(R.color.orange, R.drawable.button_orange),
+}
+
+/** Keeps the settings, the two names, the running timer and all finished sessions on the device. */
 class TimeStore(private val context: Context) {
     private val prefs = context.getSharedPreferences("tracktime", Context.MODE_PRIVATE)
 
@@ -24,14 +34,36 @@ class TimeStore(private val context: Context) {
         edit.commit()
     }
 
+    /** Position of the tracker's color in [ButtonColor]. The two buttons start out different. */
+    fun color(tracker: Int): ButtonColor =
+        ButtonColor.entries.getOrElse(prefs.getInt("color_$tracker", tracker)) { ButtonColor.entries[tracker] }
+
+    fun setColor(tracker: Int, color: ButtonColor) {
+        prefs.edit().putInt("color_$tracker", color.ordinal).commit()
+    }
+
+    var showToday: Boolean
+        get() = prefs.getBoolean(SHOW_TODAY, true)
+        set(value) {
+            prefs.edit().putBoolean(SHOW_TODAY, value).commit()
+        }
+
+    /** Deletes every tracked time, the running one included. Names and settings stay. */
+    @Synchronized
+    fun deleteTimes() {
+        prefs.edit().remove(SESSIONS).remove(RUNNING).remove(STARTED).commit()
+    }
+
     fun running(): Running? {
         val tracker = prefs.getInt(RUNNING, -1)
         return if (tracker < 0) null else Running(tracker, prefs.getLong(STARTED, 0))
     }
 
     fun sessions(): List<Session> =
-        prefs.getString(SESSIONS, "").orEmpty().lines().filter { it.isNotEmpty() }.map {
-            val (tracker, start, end) = it.split(',')
+        // Version 0.1 ended the text with a line break. Android adds spaces after such a line break
+        // when it reads the file back, so blank lines and spaces around a line are ignored here.
+        prefs.getString(SESSIONS, "").orEmpty().lines().filter { it.isNotBlank() }.map {
+            val (tracker, start, end) = it.trim().split(',')
             Session(tracker.toInt(), start.toLong(), end.toLong())
         }
 
@@ -45,8 +77,8 @@ class TimeStore(private val context: Context) {
         val edit = prefs.edit()
         if (running != null) {
             val end = maxOf(now, running.start)
-            val line = "${running.tracker},${running.start},$end\n"
-            edit.putString(SESSIONS, prefs.getString(SESSIONS, "") + line)
+            val all = sessions() + Session(running.tracker, running.start, end)
+            edit.putString(SESSIONS, all.joinToString("\n") { "${it.tracker},${it.start},${it.end}" })
         }
         if (running?.tracker == tracker) {
             edit.remove(RUNNING).remove(STARTED)
@@ -72,6 +104,7 @@ class TimeStore(private val context: Context) {
         const val TRACKERS = 2
         private const val RUNNING = "running_tracker"
         private const val STARTED = "running_since"
+        private const val SHOW_TODAY = "show_today"
         private const val SESSIONS = "sessions"
     }
 }

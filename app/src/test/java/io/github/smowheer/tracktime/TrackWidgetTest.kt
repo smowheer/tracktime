@@ -119,6 +119,51 @@ class TrackWidgetTest {
     }
 
     @Test
+    fun `today's time can be hidden`() {
+        store.showToday = false
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.today_0).visibility)
+    }
+
+    @Test
+    fun `buttons start with different colors and keep a chosen one`() {
+        assertEquals(listOf(ButtonColor.GREEN, ButtonColor.BLUE), listOf(store.color(0), store.color(1)))
+        store.setColor(1, ButtonColor.RED)
+        assertEquals(listOf(ButtonColor.GREEN, ButtonColor.RED), listOf(store.color(0), store.color(1)))
+    }
+
+    @Test
+    fun `deleting times stops the timer and keeps the names`() {
+        store.setNames(listOf("Bakery", "Shop"))
+        store.toggle(0, noon)
+        store.toggle(1, noon + hour)
+        store.deleteTimes()
+        assertNull(store.running())
+        assertEquals(emptyList<Session>(), store.sessions())
+        assertEquals("Shop", store.name(1))
+    }
+
+    @Test
+    fun `times saved by version 0_1 still load after the app restarts`() {
+        // What Android reads back when the saved text ended with a line break.
+        val saved = "0,$noon,${noon + hour}\n    1,$noon,${noon + hour}\n    "
+        context.getSharedPreferences("tracktime", Context.MODE_PRIVATE).edit().putString("sessions", saved).commit()
+        val old = listOf(Session(0, noon, noon + hour), Session(1, noon, noon + hour))
+        assertEquals(old, store.sessions())
+        widget()
+        store.toggle(0, noon + 2 * hour)
+        store.toggle(0, noon + 3 * hour)
+        assertEquals(old + Session(0, noon + 2 * hour, noon + 3 * hour), store.sessions())
+    }
+
+    @Test
+    fun `saved times never end with a line break`() {
+        store.toggle(0, noon)
+        store.toggle(0, noon + hour)
+        val prefs = context.getSharedPreferences("tracktime", Context.MODE_PRIVATE)
+        assertEquals("0,$noon,${noon + hour}", prefs.getString("sessions", null))
+    }
+
+    @Test
     fun `hours are formatted`() {
         assertEquals("3:05", formatHours(3 * hour + 5 * 60_000 + 59_000))
     }

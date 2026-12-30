@@ -58,7 +58,7 @@ class TrackWidget : AppWidgetProvider() {
                 views.setTextViewText(ids.name, name)
                 views.setInt(
                     ids.button, "setBackgroundResource",
-                    if (active) R.drawable.button_running else R.drawable.button_idle,
+                    if (active) store.color(i).background else R.drawable.button_idle,
                 )
                 views.setImageViewResource(ids.icon, if (active) R.drawable.ic_stop else R.drawable.ic_play)
                 val color = context.getColor(if (active) R.color.on_running else R.color.on_idle)
@@ -70,7 +70,7 @@ class TrackWidget : AppWidgetProvider() {
                 )
 
                 views.setViewVisibility(ids.timer, if (active) View.VISIBLE else View.GONE)
-                views.setViewVisibility(ids.today, if (active) View.GONE else View.VISIBLE)
+                views.setViewVisibility(ids.today, if (active || !store.showToday) View.GONE else View.VISIBLE)
                 views.setTextViewText(
                     ids.today, context.getString(R.string.today, formatHours(store.todayMillis(i))),
                 )
@@ -89,7 +89,9 @@ class TrackWidget : AppWidgetProvider() {
                 tracker, // The request code keeps the two buttons' intents apart.
                 Intent(context, TrackWidget::class.java)
                     .setAction(ACTION_TOGGLE)
-                    .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+                    // The second flag lets a press reach a force-stopped app. From Android 15 on, the
+                    // system disables the widget in that case until the app is opened again.
+                    .addFlags(Intent.FLAG_RECEIVER_FOREGROUND or Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
                     .putExtra(EXTRA_TRACKER, tracker),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )

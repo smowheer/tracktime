@@ -5,7 +5,9 @@ The widget has two buttons, one per employer. Press a button to start its timer,
 button again to stop it. Only one timer runs at a time: pressing the other button stops the first
 timer and starts the second. When stopped, a button shows the time tracked today.
 
-Open the app to name the two buttons, add the widget to the home screen, and see the tracked times.
+The widget is 3 cells wide and 2 high, with the buttons above each other. Open the app to name the
+buttons, pick their colors, hide today's time, add the widget to the home screen, and see or delete
+the tracked times.
 All data stays on the phone. Android 8.0 or later is required.
 
 ## Build

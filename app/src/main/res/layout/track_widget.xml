@@ -2,14 +2,13 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:baselineAligned="false"
-    android:orientation="horizontal">
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/button_0"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginEnd="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="4dp"
         android:layout_weight="1"
         android:background="@drawable/button_idle"
         android:gravity="center"
@@ -31,6 +30,7 @@
 
             <TextView
                 android:id="@+id/name_0"
+                android:text="@string/preview_name_1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
@@ -59,9 +59,9 @@
 
     <LinearLayout
         android:id="@+id/button_1"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginStart="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1"
         android:background="@drawable/button_idle"
         android:gravity="center"
@@ -83,6 +83,7 @@
 
             <TextView
                 android:id="@+id/name_1"
+                android:text="@string/preview_name_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
