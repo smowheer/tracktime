@@ -1,5 +1,6 @@
 package io.github.smowheer.tracktime
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
@@ -38,9 +39,19 @@ class TrackWidgetTest {
     /** Draws the widget the way a launcher does. */
     private fun widget(): View = TrackWidget.render(context).apply(context, FrameLayout(context))
 
+    /**
+     * Clicks a button in the drawn widget, then delivers the broadcast it sent to the receiver that
+     * the manifest declares for it. Robolectric does not do that last step for manifest receivers.
+     */
     private fun press(button: Int) {
+        val app = shadowOf(RuntimeEnvironment.getApplication())
+        app.clearBroadcastIntents()
         widget().findViewById<View>(button).performClick()
         shadowOf(Looper.getMainLooper()).idle()
+        val sent = app.broadcastIntents.single()
+        val receiver = context.packageManager.queryBroadcastReceivers(sent, 0).single().activityInfo.name
+        (Class.forName(receiver).getDeclaredConstructor().newInstance() as BroadcastReceiver)
+            .onReceive(context, sent)
     }
 
     @Test
