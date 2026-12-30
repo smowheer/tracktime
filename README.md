@@ -12,7 +12,7 @@ All data stays on the phone. Android 8.0 or later is required.
 
 With the Android SDK installed:
 
-    ./gradlew test assembleDebug
+    ./gradlew testDebugUnitTest assembleDebug
 
 The APK is written to `app/build/outputs/apk/debug/`. The GitHub "Build" workflow also attaches an
 APK to each run. Those builds are signed with a throwaway key, so Android won't install one over

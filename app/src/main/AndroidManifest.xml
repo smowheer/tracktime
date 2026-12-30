@@ -24,6 +24,7 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="io.github.smowheer.tracktime.TOGGLE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
