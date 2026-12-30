@@ -5,7 +5,10 @@ import java.time.Instant
 import java.time.ZoneId
 
 /** One finished block of work. Times are epoch milliseconds. */
-data class Session(val tracker: Int, val start: Long, val end: Long)
+data class Session(val tracker: Int, val start: Long, val end: Long) {
+    /** Counted between the seconds shown for start and end, so the shown numbers always add up. */
+    val seconds: Long get() = end / 1000 - start / 1000
+}
 
 /** The tracker that is running now, and since when. */
 data class Running(val tracker: Int, val start: Long)
@@ -77,8 +80,7 @@ class TimeStore(private val context: Context) {
         val edit = prefs.edit()
         if (running != null) {
             val end = maxOf(now, running.start)
-            val all = sessions() + Session(running.tracker, running.start, end)
-            edit.putString(SESSIONS, all.joinToString("\n") { "${it.tracker},${it.start},${it.end}" })
+            edit.putString(SESSIONS, format(sessions() + Session(running.tracker, running.start, end)))
         }
         if (running?.tracker == tracker) {
             edit.remove(RUNNING).remove(STARTED)
@@ -88,8 +90,31 @@ class TimeStore(private val context: Context) {
         edit.commit()
     }
 
-    /** Finished time of [tracker] since midnight. A session across midnight counts in part. */
-    fun todayMillis(
+    /** Replaces [old] with [new], or deletes it if [new] is null. */
+    @Synchronized
+    fun change(old: Session, new: Session?) {
+        val all = sessions().toMutableList()
+        val at = all.indexOf(old)
+        if (at < 0) return
+        if (new == null) all.removeAt(at) else all[at] = new
+        prefs.edit().putString(SESSIONS, format(all)).commit()
+    }
+
+    /** Corrects the running timer, or discards it if [new] is null. Does nothing if it has stopped. */
+    @Synchronized
+    fun changeRunning(old: Running, new: Running?) {
+        if (running() != old) return
+        val edit = prefs.edit()
+        if (new == null) edit.remove(RUNNING).remove(STARTED)
+        else edit.putInt(RUNNING, new.tracker).putLong(STARTED, new.start)
+        edit.commit()
+    }
+
+    private fun format(sessions: List<Session>) =
+        sessions.joinToString("\n") { "${it.tracker},${it.start},${it.end}" }
+
+    /** Finished seconds of [tracker] since midnight. A session across midnight counts in part. */
+    fun todaySeconds(
         tracker: Int,
         now: Long = System.currentTimeMillis(),
         zone: ZoneId = ZoneId.systemDefault(),
@@ -97,7 +122,7 @@ class TimeStore(private val context: Context) {
         val midnight = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
             .atStartOfDay(zone).toInstant().toEpochMilli()
         return sessions().filter { it.tracker == tracker && it.end > midnight }
-            .sumOf { it.end - maxOf(it.start, midnight) }
+            .sumOf { it.copy(start = maxOf(it.start, midnight)).seconds }
     }
 
     companion object {
@@ -109,8 +134,6 @@ class TimeStore(private val context: Context) {
     }
 }
 
-/** 3 h 5 min becomes "3:05". */
-fun formatHours(millis: Long): String {
-    val minutes = millis / 60_000
-    return "%d:%02d".format(minutes / 60, minutes % 60)
-}
+/** 3 h 5 min 9 s becomes "3:05:09". */
+fun formatDuration(seconds: Long): String =
+    "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
