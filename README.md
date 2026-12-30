@@ -16,7 +16,7 @@ With the Android SDK installed:
 
     ./gradlew testDebugUnitTest assembleDebug
 
-The APK is written to `app/build/outputs/apk/debug/`. The GitHub "Build" workflow also attaches an
-APK to each run. Those builds are signed with a throwaway key, so Android won't install one over
-another, and uninstalling the app deletes its tracked times. Set `TRACKTIME_KEYSTORE` and
-`TRACKTIME_KEYSTORE_PASSWORD` and run `./gradlew assembleRelease` to sign with a key of your own.
+The APK is written to `app/build/outputs/apk/debug/`. It is signed with the debug key of the computer
+that built it, and Android won't install an APK over one signed with another key. Uninstalling the
+app deletes its tracked times. To sign with a key of your own, set `TRACKTIME_KEYSTORE` and
+`TRACKTIME_KEYSTORE_PASSWORD` and run `./gradlew assembleRelease`.
