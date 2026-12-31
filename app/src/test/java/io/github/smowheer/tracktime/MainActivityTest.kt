@@ -55,7 +55,7 @@ class MainActivityTest {
         val list = rows(open())
         fun text(row: Int, id: Int) = list.getChildAt(row).findViewById<TextView>(id).text.toString()
         assertEquals("2:00:03", text(0, R.id.entry_duration))
-        assertEquals("0:01:05", text(1, R.id.entry_duration))
+        assertEquals("01:05", text(1, R.id.entry_duration))
         assertTrue(text(1, R.id.entry_times).endsWith("09:00:05 – 09:01:10"))
     }
 

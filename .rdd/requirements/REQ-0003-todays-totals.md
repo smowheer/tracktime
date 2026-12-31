@@ -21,7 +21,7 @@ Approved by Smowheer on 2026-12-31
 ## Verification
 
 - AC-1: Test `stopped widget shows a total per employer and the sum` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
-- AC-2: Test `running widget counts today's part in the totals` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-2: Test `running widget counts the timer in the totals` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
 - AC-3: Test `today counts only time after midnight` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
 - AC-4: Unverified: `widget refreshes at the next midnight` only shows that a refresh is scheduled.
 - AC-5: Test `today's time can be hidden` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)

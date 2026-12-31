@@ -3,9 +3,11 @@ package io.github.smowheer.tracktime
 import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.graphics.Rect
 import android.os.Looper
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Chronometer
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -20,7 +22,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Instant
-import java.time.ZoneOffset
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [26, 35])
@@ -44,10 +45,10 @@ class TrackWidgetTest {
      * Clicks a button in the drawn widget, then delivers the broadcast it sent to the receiver that
      * the manifest declares for it. Robolectric does not do that last step for manifest receivers.
      */
-    private fun press(button: Int) {
+    private fun press(button: Int, drawn: View = widget()) {
         val app = shadowOf(RuntimeEnvironment.getApplication())
         app.clearBroadcastIntents()
-        widget().findViewById<View>(button).performClick()
+        drawn.findViewById<View>(button).performClick()
         shadowOf(Looper.getMainLooper()).idle()
         val sent = app.broadcastIntents.single()
         val receiver = context.packageManager.queryBroadcastReceivers(sent, 0).single().activityInfo.name
@@ -77,13 +78,15 @@ class TrackWidgetTest {
 
     @Test
     fun `running button shows the elapsed time and the other does not`() {
-        store.toggle(1, System.currentTimeMillis() - hour)
+        val now = System.currentTimeMillis()
+        val elapsed = minOf(hour, now - midnight(now)) // A timer never reaches into the day before.
+        store.toggle(1, now - elapsed)
         val view = widget()
         val timer = view.findViewById<Chronometer>(R.id.timer_1)
         assertEquals(View.VISIBLE, timer.visibility)
-        assertTrue(SystemClock.elapsedRealtime() - timer.base in hour..hour + 5_000)
+        assertTrue(SystemClock.elapsedRealtime() - timer.base in elapsed..elapsed + 5_000)
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
-        assertEquals("0:00:00", view.findViewById<TextView>(R.id.today_0).text.toString())
+        assertEquals("00:00", view.findViewById<TextView>(R.id.total_0).text.trim().toString())
     }
 
     @Test
@@ -104,12 +107,14 @@ class TrackWidgetTest {
 
     @Test
     fun `today counts only time after midnight`() {
-        store.toggle(0, noon - 13 * hour) // 23:00 the day before
-        store.toggle(0, noon - 10 * hour) // 02:00
-        store.toggle(0, noon - hour)
-        store.toggle(0, noon)
-        assertEquals(3 * 3600L, store.todaySeconds(0, noon, ZoneOffset.UTC))
-        assertEquals(0L, store.todaySeconds(1, noon, ZoneOffset.UTC))
+        val day = midnight(noon)
+        store.toggle(0, day)
+        store.toggle(0, day + 2 * hour)
+        store.change(store.sessions().single(), Session(0, day - hour, day + 2 * hour)) // Edited by hand.
+        store.toggle(0, day + 3 * hour)
+        store.toggle(0, day + 4 * hour)
+        assertEquals(3 * 3600L, store.todaySeconds(0, day + 5 * hour))
+        assertEquals(0L, store.todaySeconds(1, day + 5 * hour))
     }
 
     @Test
@@ -122,11 +127,12 @@ class TrackWidgetTest {
     @Test
     fun `today's time can be hidden`() {
         store.showToday = false
-        assertEquals("Start", widget().findViewById<TextView>(R.id.today_0).text.toString())
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum).visibility)
-        store.toggle(0)
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.total_0).visibility)
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_running).visibility)
+        assertEquals("Start", widget().findViewById<TextView>(R.id.total_0).text.toString())
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_row).visibility)
+        store.toggle(0, System.currentTimeMillis() - 1_000)
+        assertTrue(counted(widget(), R.id.total_running_0) in 1..5)
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.timer_0).visibility)
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_row).visibility)
     }
 
     @Test
@@ -224,27 +230,130 @@ class TrackWidgetTest {
             store.toggle(tracker, day + seconds * 1000)
         }
         val view = widget()
-        fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
-        assertEquals(listOf("0:01:00", "0:00:05", "0:01:05"), listOf(R.id.today_0, R.id.today_1, R.id.sum).map(::text))
-        assertEquals(View.GONE, view.findViewById<View>(R.id.total_0).visibility)
+        fun text(id: Int) = view.findViewById<TextView>(id).text.trim().toString()
+        assertEquals(listOf("01:00", "00:05", "01:05"), listOf(R.id.total_0, R.id.total_1, R.id.sum).map(::text))
+        assertEquals("Stopped", text(R.id.stopped_0))
+        assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
     }
 
     @Test
-    fun `running widget counts today's part in the totals`() {
+    fun `running widget counts the timer in the totals`() {
         val now = System.currentTimeMillis()
         val day = midnight(now)
         store.toggle(0, day)
         store.toggle(0, day + 60_000)
         store.toggle(1, day)
         store.toggle(1, day + 5_000)
-        store.toggle(0, day - hour) // Started before midnight.
+        store.toggle(0, day)
         val sinceMidnight = (now - day) / 1000
         val view = widget()
-        assertTrue(counted(view, R.id.timer_0) - (sinceMidnight + 3600) in 0..5)
-        assertTrue(counted(view, R.id.total_0) - (sinceMidnight + 60) in 0..5)
+        assertTrue(counted(view, R.id.timer_0) - sinceMidnight in 0..5)
+        assertTrue(counted(view, R.id.total_running_0) - (sinceMidnight + 60) in 0..5)
         assertTrue(counted(view, R.id.sum_running) - (sinceMidnight + 65) in 0..5)
-        assertEquals("Today %s", view.findViewById<Chronometer>(R.id.total_0).format)
-        assertEquals("0:00:05", view.findViewById<TextView>(R.id.today_1).text.toString())
+        assertEquals("Now %s", view.findViewById<Chronometer>(R.id.timer_0).format)
+        assertEquals("00:05", view.findViewById<TextView>(R.id.total_1).text.trim().toString())
+    }
+
+    /** Lays the widget out in a 3x1 cell and returns the box of each view inside it. */
+    private fun boxes(vararg ids: Int): List<Rect> {
+        val view = widget() as ViewGroup
+        fun exactly(size: Int) = View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.EXACTLY)
+        view.measure(exactly(246), exactly(84))
+        view.layout(0, 0, 246, 84)
+        return ids.map { id ->
+            val child = view.findViewById<View>(id)
+            assertEquals(View.VISIBLE, child.visibility)
+            Rect(0, 0, child.width, child.height).also { view.offsetDescendantRectToMyCoords(child, it) }
+        }
+    }
+
+    @Test
+    fun `totals and sum are on one line, running or not`() {
+        val stopped = boxes(R.id.total_0, R.id.total_1, R.id.sum)
+        assertEquals(1, stopped.map { it.top to it.bottom }.toSet().size)
+        store.toggle(0)
+        val running = boxes(R.id.total_running_0, R.id.total_1, R.id.sum_running)
+        assertEquals(stopped.map { it.top to it.bottom }, running.map { it.top to it.bottom })
+    }
+
+    @Test
+    fun `starting or stopping a timer moves no name, total or sum`() {
+        val stopped = boxes(R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_0, R.id.total_1, R.id.sum)
+        store.toggle(0)
+        val first = boxes(
+            R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_running_0, R.id.total_1, R.id.sum_running,
+        )
+        assertEquals(stopped, first)
+        store.toggle(1)
+        val second = boxes(
+            R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_0, R.id.total_running_1, R.id.sum_running,
+        )
+        assertEquals(stopped, second)
+    }
+
+    @Test
+    fun `a total is written the same way stopped and running`() {
+        for (seconds in listOf(0L, 59L, 2_710L, 3_599L, 3_600L, 11_560L)) {
+            val chronometer = Chronometer(context)
+            if (seconds < 3600) chronometer.format = "\u2007\u2008%s"
+            chronometer.base = SystemClock.elapsedRealtime() - seconds * 1000
+            assertEquals(chronometer.text.toString(), TrackWidget.widgetTime(seconds))
+        }
+    }
+
+    private val lastNight = midnight(System.currentTimeMillis())
+    private val overnight = Session(0, lastNight - hour, lastNight)
+
+    @Test
+    fun `timer left running stops at midnight when the widget refreshes`() {
+        store.toggle(0, lastNight - hour)
+        TrackWidget.refresh(context)
+        assertNull(store.running())
+        assertEquals(listOf(overnight), store.sessions())
+        assertEquals("00:00", widget().findViewById<TextView>(R.id.total_0).text.trim().toString())
+    }
+
+    @Test
+    fun `timer left running for days still stops at its first midnight`() {
+        store.toggle(0, midnight(noon) - hour)
+        assertEquals(0, store.stopAtMidnight(noon + 72 * hour))
+        assertEquals(listOf(Session(0, midnight(noon) - hour, midnight(noon))), store.sessions())
+    }
+
+    @Test
+    fun `timer keeps running until midnight`() {
+        val nextMidnight = midnight(noon, daysAhead = 1)
+        store.toggle(0, noon)
+        assertNull(store.stopAtMidnight(nextMidnight - 1))
+        assertEquals(Running(0, noon), store.running())
+        assertEquals(0, store.stopAtMidnight(nextMidnight))
+        assertNull(store.running())
+    }
+
+    @Test
+    fun `pressing the button of an overnight timer only stops it`() {
+        val stale = widget() // Drawn before midnight.
+        store.toggle(0, lastNight - hour)
+        press(R.id.button_0, stale)
+        assertNull(store.running())
+        assertEquals(listOf(overnight), store.sessions())
+    }
+
+    @Test
+    fun `pressing the other button after midnight starts it`() {
+        store.toggle(0, lastNight - hour)
+        store.toggle(1, lastNight + 1_000)
+        assertEquals(Running(1, lastNight + 1_000), store.running())
+        assertEquals(listOf(overnight), store.sessions())
+    }
+
+    @Test
+    fun `pressing the same button after a midnight stop starts a new timer`() {
+        store.toggle(0, lastNight - hour)
+        press(R.id.button_0, widget().also { TrackWidget.refresh(context) })
+        assertEquals(0, store.running()?.tracker)
+        assertTrue(store.running()!!.start > lastNight)
+        assertEquals(listOf(overnight), store.sessions())
     }
 
     @Test
@@ -257,6 +366,6 @@ class TrackWidgetTest {
     @Test
     fun `durations show seconds`() {
         assertEquals("3:05:09", formatDuration(3 * 3600 + 5 * 60 + 9))
-        assertEquals("0:00:07", formatDuration(7))
+        assertEquals("00:07", formatDuration(7))
     }
 }

@@ -1,6 +1,7 @@
 package io.github.smowheer.tracktime
 
 import android.content.Context
+import android.text.format.DateUtils
 import java.time.Instant
 import java.time.ZoneId
 
@@ -73,9 +74,14 @@ class TimeStore(private val context: Context) {
     /**
      * Stops [tracker] if it is running, otherwise starts it. Only one tracker runs at a time, so
      * starting one also stops the other. Everything is written in one commit, so no time is lost.
+     *
+     * A timer from an earlier day has already ended at midnight, even if the widget has not shown that
+     * yet. Pressing its button then only stops it, as the user meant, and does not start a new one.
      */
     @Synchronized
     fun toggle(tracker: Int, now: Long = System.currentTimeMillis()) {
+        val stopped = stopAtMidnight(now)
+        if (stopped == tracker) return
         val running = running()
         val edit = prefs.edit()
         if (running != null) {
@@ -88,6 +94,22 @@ class TimeStore(private val context: Context) {
             edit.putInt(RUNNING, tracker).putLong(STARTED, now)
         }
         edit.commit()
+    }
+
+    /**
+     * Ends a timer that was started on an earlier day at the midnight after its start, however late
+     * this is called. Returns the tracker that it stopped, or null.
+     */
+    @Synchronized
+    fun stopAtMidnight(now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): Int? {
+        val running = running() ?: return null
+        val end = midnight(running.start, zone, daysAhead = 1)
+        if (now < end) return null
+        prefs.edit()
+            .putString(SESSIONS, format(sessions() + Session(running.tracker, running.start, end)))
+            .remove(RUNNING).remove(STARTED)
+            .commit()
+        return running.tracker
     }
 
     /** Replaces [old] with [new], or deletes it if [new] is null. */
@@ -138,6 +160,5 @@ fun midnight(now: Long, zone: ZoneId = ZoneId.systemDefault(), daysAhead: Long =
     Instant.ofEpochMilli(now).atZone(zone).toLocalDate().plusDays(daysAhead)
         .atStartOfDay(zone).toInstant().toEpochMilli()
 
-/** 3 h 5 min 9 s becomes "3:05:09". */
-fun formatDuration(seconds: Long): String =
-    "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
+/** Android's own format, the same as a running timer's: 45:10, and from one hour on 1:45:10. */
+fun formatDuration(seconds: Long): String = DateUtils.formatElapsedTime(seconds)

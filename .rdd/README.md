@@ -46,3 +46,4 @@ assigned a runner to an earlier check and the owner had it removed. Run
 - [ADR-0002: Store times as text in the app's preferences](adrs/ADR-0002-preferences-storage.md)
 - [ADR-0003: Let the home screen count the running time](adrs/ADR-0003-launcher-counts-time.md)
 - [ADR-0004: Hand out APK files signed with one fixed key](adrs/ADR-0004-signed-apk-releases.md)
+- [ADR-0005: Show durations in Android's own format](adrs/ADR-0005-android-duration-format.md)

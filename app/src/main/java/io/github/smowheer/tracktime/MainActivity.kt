@@ -46,6 +46,7 @@ class MainActivity : Activity() {
         val list = findViewById<ViewGroup>(R.id.entries)
         list.removeAllViews()
 
+        store.stopAtMidnight()
         val running = store.running()
         if (running != null) {
             val since = local(running.start)
