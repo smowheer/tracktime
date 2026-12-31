@@ -348,6 +348,15 @@ class TrackWidgetTest {
     }
 
     @Test
+    fun `pressing the same button after a midnight stop starts a new timer`() {
+        store.toggle(0, lastNight - hour)
+        press(R.id.button_0, widget().also { TrackWidget.refresh(context) })
+        assertEquals(0, store.running()?.tracker)
+        assertTrue(store.running()!!.start > lastNight)
+        assertEquals(listOf(overnight), store.sessions())
+    }
+
+    @Test
     fun `widget refreshes at the next midnight`() {
         TrackWidget.refresh(context)
         val alarm = shadowOf(context.getSystemService(AlarmManager::class.java)).peekNextScheduledAlarm()!!

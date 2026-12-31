@@ -24,5 +24,5 @@ Approved by Smowheer on 2026-12-31
 - AC-1: Unverified: needs a look at the owner's phone.
 - AC-2: Unverified: needs a look at the owner's phone.
 - AC-3: Unverified: needs a look at the owner's phone.
-- AC-4: Unverified: known failure in version 0.4. The redesign and its test are in pull request 5, which is not merged yet.
-- AC-5: Unverified: known failure in version 0.4. The redesign and its test are in pull request 5, which is not merged yet.
+- AC-4: Test `totals and sum are on one line, running or not` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-5: Test `starting or stopping a timer moves no name, total or sum` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)

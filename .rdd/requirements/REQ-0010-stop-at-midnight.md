@@ -21,8 +21,8 @@ Approved by Smowheer on 2026-12-31
 
 ## Verification
 
-- AC-1: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
-- AC-2: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
-- AC-3: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
-- AC-4: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
-- AC-5: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
+- AC-1: Test `timer left running stops at midnight when the widget refreshes` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-2: Test `timer left running for days still stops at its first midnight` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-3: Test `pressing the button of an overnight timer only stops it` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt) and Test `pressing the other button after midnight starts it` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-4: Test `pressing the button of an overnight timer only stops it` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-5: Test `pressing the other button after midnight starts it` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt) and Test `pressing the same button after a midnight stop starts a new timer` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
