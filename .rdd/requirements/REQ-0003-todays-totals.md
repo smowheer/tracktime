@@ -4,7 +4,7 @@ The widget shall show how much was worked today for each employer and for both t
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 

@@ -4,7 +4,7 @@ At most one employer's timer shall run at any moment, so that no time is counted
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 

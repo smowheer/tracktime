@@ -38,6 +38,7 @@ assigned a runner to an earlier check and the owner had it removed. Run
 - [REQ-0007: Offer basic settings](requirements/REQ-0007-basic-settings.md)
 - [REQ-0008: Never lose or corrupt tracked times](requirements/REQ-0008-keep-tracked-times.md)
 - [REQ-0009: Keep the app offline](requirements/REQ-0009-app-stays-offline.md)
+- [REQ-0010: Stop a running timer at midnight](requirements/REQ-0010-stop-at-midnight.md)
 
 ## ADRs
 

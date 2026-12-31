@@ -14,7 +14,7 @@ Proposed
 
 - AC-1: Saved times still load after the app is closed and started again.
 - AC-2: Installing a newer released version over an older one keeps all times and settings.
-- AC-3: After the phone restarts, a running timer continues with the right elapsed time.
+- AC-3: After the phone restarts on the same day, a running timer continues with the right elapsed time.
 - AC-4: After a force stop, opening the app once makes the widget's buttons work again.
 - AC-5: Setting the phone's clock back never produces an entry with a negative duration.
 

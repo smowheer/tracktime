@@ -21,7 +21,8 @@ restart, and at midnight.
 
 - Tracking uses no battery in the background and needs no permanent notification.
 - A timer keeps its start time when Android closes the app.
-- After midnight the totals can be up to 10 minutes late, because an exact alarm needs a permission.
+- After midnight the widget can be up to 10 minutes late, because an exact alarm needs a permission. A
+  timer that is stopped at midnight still has to be saved with midnight as its end.
 
 ## Alternatives considered
 
@@ -33,4 +34,5 @@ These were added with this record. No comparison was written down when the choic
 
 - [REQ-0001: Start and stop with the same button](../requirements/REQ-0001-one-button-start-stop.md)
 - [REQ-0003: Show today's totals on the widget](../requirements/REQ-0003-todays-totals.md)
+- [REQ-0010: Stop a running timer at midnight](../requirements/REQ-0010-stop-at-midnight.md)
 - [REQ-0008: Never lose or corrupt tracked times](../requirements/REQ-0008-keep-tracked-times.md)
