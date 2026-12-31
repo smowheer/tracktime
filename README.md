@@ -3,11 +3,12 @@ A Claude-developed Android home screen widget for simple time tracking.
 
 The widget has two buttons, one per employer. Press a button to start its timer, and press the same
 button again to stop it. Only one timer runs at a time: pressing the other button stops the first
-timer and starts the second. When stopped, a button shows the time tracked today.
+timer and starts the second.
 
-The widget is 3 cells wide and 2 high, with the buttons above each other. The pencil on its right side
-opens the app, which lists the tracked times. Tap an entry there to change its employer, start or end,
-or to delete it. In the app's settings you can name the buttons, pick their colors, hide today's time,
+The widget is 3 cells wide and 1 high. A stopped button shows that employer's total for today. A running
+button shows the current timer, with today's total below it. The pencil on the right shows the sum of
+both and opens the app, which lists the tracked times. Tap an entry there to change its employer, start or end,
+or to delete it. In the app's settings you can name the buttons, pick their colors, hide today's totals,
 add the widget to the home screen, and delete all tracked times.
 All data stays on the phone. Android 8.0 or later is required.
 
