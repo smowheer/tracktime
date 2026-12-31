@@ -1,5 +1,6 @@
 package io.github.smowheer.tracktime
 
+import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.os.Looper
@@ -82,7 +83,7 @@ class TrackWidgetTest {
         assertEquals(View.VISIBLE, timer.visibility)
         assertTrue(SystemClock.elapsedRealtime() - timer.base in hour..hour + 5_000)
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
-        assertEquals("Today 0:00:00", view.findViewById<TextView>(R.id.today_0).text.toString())
+        assertEquals("0:00:00", view.findViewById<TextView>(R.id.today_0).text.toString())
     }
 
     @Test
@@ -121,7 +122,11 @@ class TrackWidgetTest {
     @Test
     fun `today's time can be hidden`() {
         store.showToday = false
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.today_0).visibility)
+        assertEquals("Start", widget().findViewById<TextView>(R.id.today_0).text.toString())
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum).visibility)
+        store.toggle(0)
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.total_0).visibility)
+        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_running).visibility)
     }
 
     @Test
@@ -203,6 +208,50 @@ class TrackWidgetTest {
     @Test
     fun `duration matches the seconds shown for start and end`() {
         assertEquals(2L, Session(0, 1_900, 3_100).seconds)
+    }
+
+    private fun counted(view: View, id: Int): Long {
+        val chronometer = view.findViewById<Chronometer>(id)
+        assertEquals(View.VISIBLE, chronometer.visibility)
+        return (SystemClock.elapsedRealtime() - chronometer.base) / 1000
+    }
+
+    @Test
+    fun `stopped widget shows a total per employer and the sum`() {
+        val day = midnight(System.currentTimeMillis())
+        for ((tracker, seconds) in listOf(0 to 40L, 1 to 5L, 0 to 20L)) {
+            store.toggle(tracker, day)
+            store.toggle(tracker, day + seconds * 1000)
+        }
+        val view = widget()
+        fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
+        assertEquals(listOf("0:01:00", "0:00:05", "0:01:05"), listOf(R.id.today_0, R.id.today_1, R.id.sum).map(::text))
+        assertEquals(View.GONE, view.findViewById<View>(R.id.total_0).visibility)
+    }
+
+    @Test
+    fun `running widget counts today's part in the totals`() {
+        val now = System.currentTimeMillis()
+        val day = midnight(now)
+        store.toggle(0, day)
+        store.toggle(0, day + 60_000)
+        store.toggle(1, day)
+        store.toggle(1, day + 5_000)
+        store.toggle(0, day - hour) // Started before midnight.
+        val sinceMidnight = (now - day) / 1000
+        val view = widget()
+        assertTrue(counted(view, R.id.timer_0) - (sinceMidnight + 3600) in 0..5)
+        assertTrue(counted(view, R.id.total_0) - (sinceMidnight + 60) in 0..5)
+        assertTrue(counted(view, R.id.sum_running) - (sinceMidnight + 65) in 0..5)
+        assertEquals("Today %s", view.findViewById<Chronometer>(R.id.total_0).format)
+        assertEquals("0:00:05", view.findViewById<TextView>(R.id.today_1).text.toString())
+    }
+
+    @Test
+    fun `widget refreshes at the next midnight`() {
+        TrackWidget.refresh(context)
+        val alarm = shadowOf(context.getSystemService(AlarmManager::class.java)).peekNextScheduledAlarm()!!
+        assertEquals(midnight(System.currentTimeMillis(), daysAhead = 1), alarm.triggerAtMs)
     }
 
     @Test

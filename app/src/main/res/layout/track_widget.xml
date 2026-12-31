@@ -6,125 +6,209 @@
     android:orientation="horizontal">
 
     <LinearLayout
+        android:id="@+id/button_0"
         android:layout_width="0dp"
         android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
         android:layout_weight="1"
-        android:orientation="vertical">
+        android:background="@drawable/button_idle"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="6dp">
+
+        <TextView
+            android:id="@+id/name_0"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/preview_name_1"
+            android:textStyle="bold"
+            android:textColor="@color/on_idle" />
 
         <LinearLayout
-            android:id="@+id/button_0"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginBottom="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_idle"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="8dp">
+            android:layout_height="26dp"
+            android:gravity="center_vertical">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:id="@+id/icon_0"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="4dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_play" />
-
-                <TextView
-                    android:id="@+id/name_0"
-                    android:text="@string/preview_name_1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/on_idle"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/icon_0"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_play" />
 
             <Chronometer
                 android:id="@+id/timer_0"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
                 android:maxLines="1"
-                android:textSize="20sp"
-                android:visibility="gone" />
+                android:layout_weight="1"
+                android:visibility="gone"
+                android:textColor="@color/on_idle" />
 
             <TextView
                 android:id="@+id/today_0"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
                 android:maxLines="1"
-                android:textColor="@color/on_idle"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:text="@string/preview_time"
+                android:textColor="@color/on_idle" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/button_1"
+        <Chronometer
+            android:id="@+id/total_0"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_idle"
+            android:layout_height="16dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="7sp"
+            android:autoSizeTextType="uniform"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="8dp">
+            android:maxLines="1"
+            android:visibility="gone"
+            android:textColor="@color/on_idle" />
+    </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical">
+    <LinearLayout
+        android:id="@+id/button_1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/button_idle"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="6dp">
 
-                <ImageView
-                    android:id="@+id/icon_1"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="4dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_play" />
+        <TextView
+            android:id="@+id/name_1"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/preview_name_2"
+            android:textStyle="bold"
+            android:textColor="@color/on_idle" />
 
-                <TextView
-                    android:id="@+id/name_1"
-                    android:text="@string/preview_name_2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/on_idle"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/icon_1"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_play" />
 
             <Chronometer
                 android:id="@+id/timer_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
                 android:maxLines="1"
-                android:textSize="20sp"
-                android:visibility="gone" />
+                android:layout_weight="1"
+                android:visibility="gone"
+                android:textColor="@color/on_idle" />
 
             <TextView
                 android:id="@+id/today_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
                 android:maxLines="1"
-                android:textColor="@color/on_idle"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:text="@string/preview_time"
+                android:textColor="@color/on_idle" />
         </LinearLayout>
+
+        <Chronometer
+            android:id="@+id/total_1"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="7sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:visibility="gone"
+            android:textColor="@color/on_idle" />
     </LinearLayout>
 
-    <ImageView
+    <LinearLayout
         android:id="@+id/open_app"
-        android:layout_width="40dp"
+        android:layout_width="64dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="8dp"
         android:background="@drawable/button_idle"
         android:contentDescription="@string/open_app"
-        android:scaleType="center"
-        android:src="@drawable/ic_edit" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="4dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_edit" />
+
+        <TextView
+            android:id="@+id/sum_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:text="@string/today_label"
+            android:textColor="@color/on_idle"
+            android:textSize="12sp" />
+
+        <Chronometer
+            android:id="@+id/sum_running"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:textColor="@color/on_idle" />
+
+        <TextView
+            android:id="@+id/sum"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/preview_time"
+            android:textStyle="bold"
+            android:textColor="@color/on_idle" />
+    </LinearLayout>
 </LinearLayout>

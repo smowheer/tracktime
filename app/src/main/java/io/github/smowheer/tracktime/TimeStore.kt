@@ -119,8 +119,7 @@ class TimeStore(private val context: Context) {
         now: Long = System.currentTimeMillis(),
         zone: ZoneId = ZoneId.systemDefault(),
     ): Long {
-        val midnight = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-            .atStartOfDay(zone).toInstant().toEpochMilli()
+        val midnight = midnight(now, zone)
         return sessions().filter { it.tracker == tracker && it.end > midnight }
             .sumOf { it.copy(start = maxOf(it.start, midnight)).seconds }
     }
@@ -133,6 +132,11 @@ class TimeStore(private val context: Context) {
         private const val SESSIONS = "sessions"
     }
 }
+
+/** The start of the day of [now], or of a day after it. */
+fun midnight(now: Long, zone: ZoneId = ZoneId.systemDefault(), daysAhead: Long = 0): Long =
+    Instant.ofEpochMilli(now).atZone(zone).toLocalDate().plusDays(daysAhead)
+        .atStartOfDay(zone).toInstant().toEpochMilli()
 
 /** 3 h 5 min 9 s becomes "3:05:09". */
 fun formatDuration(seconds: Long): String =

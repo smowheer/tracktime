@@ -4,7 +4,10 @@
     <string name="default_name">Employer %1$d</string>
     <string name="preview_name_1">Employer 1</string>
     <string name="preview_name_2">Employer 2</string>
-    <string name="today">Today %1$s</string>
+    <string name="preview_time" translatable="false">0:00:00</string>
+    <string name="today_label">Today</string>
+    <string name="today_running">Today %s</string>
+    <string name="start_short">Start</string>
     <string name="start_name">Start %1$s</string>
     <string name="stop_name">Stop %1$s</string>
     <string name="widget_description">Start and stop two timers</string>
@@ -12,7 +15,7 @@
     <string name="name_hint">Name</string>
     <string name="add_widget">Add widget to home screen</string>
     <string name="color_of">%1$s, button color %2$d</string>
-    <string name="show_today">Show today\'s time when stopped</string>
+    <string name="show_today">Show today\'s totals on the widget</string>
     <string name="delete_times">Delete all tracked times</string>
     <string name="delete_confirm">Delete all tracked times? This also stops a running timer and cannot be undone.</string>
     <string name="delete">Delete</string>
