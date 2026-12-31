@@ -72,7 +72,7 @@ class TrackWidget : AppWidgetProvider() {
                 views.setViewVisibility(ids.timer, if (active) View.VISIBLE else View.GONE)
                 views.setViewVisibility(ids.today, if (active || !store.showToday) View.GONE else View.VISIBLE)
                 views.setTextViewText(
-                    ids.today, context.getString(R.string.today, formatHours(store.todayMillis(i))),
+                    ids.today, context.getString(R.string.today, formatDuration(store.todaySeconds(i))),
                 )
                 // The launcher counts up by itself from this base, so the app need not keep running.
                 val elapsed = if (active) maxOf(0, System.currentTimeMillis() - running!!.start) else 0
@@ -80,8 +80,18 @@ class TrackWidget : AppWidgetProvider() {
 
                 views.setOnClickPendingIntent(ids.button, togglePendingIntent(context, i))
             }
+            views.setOnClickPendingIntent(R.id.open_app, openAppPendingIntent(context))
             return views
         }
+
+        private fun openAppPendingIntent(context: Context): PendingIntent =
+            PendingIntent.getActivity(
+                context,
+                0,
+                Intent(context, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
 
         private fun togglePendingIntent(context: Context, tracker: Int): PendingIntent =
             PendingIntent.getBroadcast(

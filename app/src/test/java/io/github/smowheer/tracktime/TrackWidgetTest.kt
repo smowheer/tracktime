@@ -82,7 +82,7 @@ class TrackWidgetTest {
         assertEquals(View.VISIBLE, timer.visibility)
         assertTrue(SystemClock.elapsedRealtime() - timer.base in hour..hour + 5_000)
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
-        assertEquals("Today 0:00", view.findViewById<TextView>(R.id.today_0).text.toString())
+        assertEquals("Today 0:00:00", view.findViewById<TextView>(R.id.today_0).text.toString())
     }
 
     @Test
@@ -107,8 +107,8 @@ class TrackWidgetTest {
         store.toggle(0, noon - 10 * hour) // 02:00
         store.toggle(0, noon - hour)
         store.toggle(0, noon)
-        assertEquals(3 * hour, store.todayMillis(0, noon, ZoneOffset.UTC))
-        assertEquals(0, store.todayMillis(1, noon, ZoneOffset.UTC))
+        assertEquals(3 * 3600L, store.todaySeconds(0, noon, ZoneOffset.UTC))
+        assertEquals(0L, store.todaySeconds(1, noon, ZoneOffset.UTC))
     }
 
     @Test
@@ -164,7 +164,50 @@ class TrackWidgetTest {
     }
 
     @Test
-    fun `hours are formatted`() {
-        assertEquals("3:05", formatHours(3 * hour + 5 * 60_000 + 59_000))
+    fun `edit button on the widget opens the app`() {
+        widget().findViewById<View>(R.id.open_app).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        val started = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+        assertEquals(MainActivity::class.java.name, started.component?.className)
+    }
+
+    @Test
+    fun `one entry can be changed or deleted without touching the others`() {
+        val a = Session(0, noon, noon + hour)
+        val b = Session(1, noon + 2 * hour, noon + 3 * hour)
+        for (s in listOf(a, b)) {
+            store.toggle(s.tracker, s.start)
+            store.toggle(s.tracker, s.end)
+        }
+        val fixed = Session(1, noon, noon + 5_000)
+        store.change(a, fixed)
+        assertEquals(listOf(fixed, b), store.sessions())
+        store.change(b, null)
+        assertEquals(listOf(fixed), store.sessions())
+        store.change(b, a) // Already gone, so nothing happens.
+        assertEquals(listOf(fixed), store.sessions())
+    }
+
+    @Test
+    fun `running timer can be corrected or discarded`() {
+        store.toggle(0, noon)
+        store.changeRunning(Running(0, noon), Running(1, noon - hour))
+        assertEquals(Running(1, noon - hour), store.running())
+        store.changeRunning(Running(0, noon), null) // Out of date, so nothing happens.
+        assertEquals(Running(1, noon - hour), store.running())
+        store.changeRunning(Running(1, noon - hour), null)
+        assertNull(store.running())
+        assertEquals(emptyList<Session>(), store.sessions())
+    }
+
+    @Test
+    fun `duration matches the seconds shown for start and end`() {
+        assertEquals(2L, Session(0, 1_900, 3_100).seconds)
+    }
+
+    @Test
+    fun `durations show seconds`() {
+        assertEquals("3:05:09", formatDuration(3 * 3600 + 5 * 60 + 9))
+        assertEquals("0:00:07", formatDuration(7))
     }
 }
