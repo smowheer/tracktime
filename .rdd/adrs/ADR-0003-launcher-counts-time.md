@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted by Smowheer on 2026-12-31
+Proposed
 
 ## Context
 
@@ -15,14 +15,16 @@ This record was written on 2026-12-31, after the fact, from the code and its his
 
 Save only the start time, and give the widget Android's built-in counter, which the home screen
 advances by itself. Redraw the widget on a press, a change in the app, a clock change, a phone
-restart, and at midnight.
+restart, at midnight, and when a running time reaches 1 or 10 hours.
 
 ## Consequences
 
 - Tracking uses no battery in the background and needs no permanent notification.
 - A timer keeps its start time when Android closes the app.
-- After midnight the widget can be up to 10 minutes late, because an exact alarm needs a permission. A
-  timer that is stopped at midnight still has to be saved with midnight as its end.
+- Android's counter leaves out leading zeros. The widget adds them, and has to change them at 1 and 10
+  hours. For that the app uses Android's exact alarms, a permission that is granted without asking.
+- When the phone sleeps, the redraw waits until it wakes. A timer that is stopped at midnight still has
+  to be saved with midnight as its end.
 
 ## Alternatives considered
 

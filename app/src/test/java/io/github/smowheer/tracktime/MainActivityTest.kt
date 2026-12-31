@@ -54,8 +54,8 @@ class MainActivityTest {
         track(1, at(10, 0, 0), at(12, 0, 3))
         val list = rows(open())
         fun text(row: Int, id: Int) = list.getChildAt(row).findViewById<TextView>(id).text.toString()
-        assertEquals("2:00:03", text(0, R.id.entry_duration))
-        assertEquals("0:01:05", text(1, R.id.entry_duration))
+        assertEquals("02:00:03", text(0, R.id.entry_duration))
+        assertEquals("00:01:05", text(1, R.id.entry_duration))
         assertTrue(text(1, R.id.entry_times).endsWith("09:00:05 – 09:01:10"))
     }
 
@@ -71,7 +71,7 @@ class MainActivityTest {
         press(dialog, AlertDialog.BUTTON_POSITIVE)
         assertEquals(listOf(Session(1, at(9, 0, 5), at(11, 1, 42))), store.sessions())
         val duration = rows(activity).getChildAt(0).findViewById<TextView>(R.id.entry_duration)
-        assertEquals("2:01:37", duration.text.toString())
+        assertEquals("02:01:37", duration.text.toString())
     }
 
     @Test

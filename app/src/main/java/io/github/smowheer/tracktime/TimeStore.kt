@@ -159,6 +159,6 @@ fun midnight(now: Long, zone: ZoneId = ZoneId.systemDefault(), daysAhead: Long =
     Instant.ofEpochMilli(now).atZone(zone).toLocalDate().plusDays(daysAhead)
         .atStartOfDay(zone).toInstant().toEpochMilli()
 
-/** 3 h 5 min 9 s becomes "3:05:09". */
+/** 3 h 5 min 9 s becomes "03:05:09". */
 fun formatDuration(seconds: Long): String =
-    "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
+    "%02d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
