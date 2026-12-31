@@ -13,10 +13,9 @@ Proposed
 - One look at the home screen tells whether a timer runs, for whom, and today's time per employer.
 - The records can be trusted: they are not lost, and mistakes can be corrected.
 
-## Open questions
+## Out of scope
 
-- What are the records used for in the end? For a personal overview, today's totals and the list may
-  be enough. For timesheets or invoices, weekly or monthly totals or an export may be missing.
+- Timesheets, invoices, and exports. The records are for the user's own overview.
 
 ## Requirements
 
