@@ -22,3 +22,9 @@ The APK is written to `app/build/outputs/apk/debug/`. It is signed with the debu
 that built it, and Android won't install an APK over one signed with another key. Uninstalling the
 app deletes its tracked times. To sign with a key of your own, set `TRACKTIME_KEYSTORE` and
 `TRACKTIME_KEYSTORE_PASSWORD` and run `./gradlew assembleRelease`.
+
+## Goals and requirements
+
+What the app should do, and why, is written down in [`.rdd/`](.rdd/README.md), using
+[rdd-metamodel](https://github.com/smowheer/rdd-metamodel). Check it with `sh .rdd/check.sh`, which
+needs Rust.
