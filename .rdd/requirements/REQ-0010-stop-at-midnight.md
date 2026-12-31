@@ -15,10 +15,14 @@ Proposed
 
 - AC-1: A timer running at midnight is saved as an entry that ends at 00:00:00, and no timer runs after it.
 - AC-2: The entry ends at 00:00:00 even if the phone was asleep or switched off at midnight.
-- AC-3: The next button press after midnight starts a new timer and does not lengthen the old entry.
+- AC-3: A button press after midnight never lengthens the old entry.
+- AC-4: If the widget still shows the old timer as running after midnight, pressing its button only stops it.
+- AC-5: Any other button press after midnight starts a new timer.
 
 ## Verification
 
-- AC-1: Unverified: not built yet. Version 0.4 lets the timer run on.
-- AC-2: Unverified: not built yet.
-- AC-3: Unverified: not built yet.
+- AC-1: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
+- AC-2: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
+- AC-3: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
+- AC-4: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
+- AC-5: Unverified: the app change and its tests are in pull request 5, which is not merged yet.
