@@ -10,7 +10,8 @@ current timer or "Stopped". The pencil on the right shows the sum of both on the
 opens the app, which lists the tracked times. Tap an entry there to change its employer, start or end,
 or to delete it. In the app's settings you can name the buttons, pick their colors, hide today's totals,
 add the widget to the home screen, and delete all tracked times.
-All data stays on the phone. Android 8.0 or later is required.
+The app has no internet access. If the phone's own backup is on, Android may include the tracked times
+in it. Android 8.0 or later is required.
 
 ## Build
 
@@ -22,3 +23,9 @@ The APK is written to `app/build/outputs/apk/debug/`. It is signed with the debu
 that built it, and Android won't install an APK over one signed with another key. Uninstalling the
 app deletes its tracked times. To sign with a key of your own, set `TRACKTIME_KEYSTORE` and
 `TRACKTIME_KEYSTORE_PASSWORD` and run `./gradlew assembleRelease`.
+
+## Goals and requirements
+
+What the app should do, and why, is written down in [`.rdd/`](.rdd/README.md), using
+[rdd-metamodel](https://github.com/smowheer/rdd-metamodel). Check it with `sh .rdd/check.sh`, which
+needs Rust.
