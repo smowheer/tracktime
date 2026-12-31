@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Every column has rows of 20, 26 and 16 dp, so all totals share one line and nothing moves when a
+     timer starts or stops. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -43,43 +45,65 @@
                 android:src="@drawable/ic_play" />
 
             <Chronometer
-                android:id="@+id/timer_0"
+                android:id="@+id/total_running_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center"
+                android:gravity="center_vertical|end"
                 android:maxLines="1"
                 android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:textStyle="bold"
                 android:visibility="gone"
                 android:textColor="@color/on_idle" />
 
             <TextView
-                android:id="@+id/today_0"
+                android:id="@+id/total_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center"
+                android:gravity="center_vertical|end"
                 android:maxLines="1"
                 android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
                 android:text="@string/preview_time"
+                android:textStyle="bold"
                 android:textColor="@color/on_idle" />
         </LinearLayout>
 
-        <Chronometer
-            android:id="@+id/total_0"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:autoSizeMaxTextSize="12sp"
-            android:autoSizeMinTextSize="7sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:maxLines="1"
-            android:visibility="gone"
-            android:textColor="@color/on_idle" />
+            android:layout_height="16dp">
+
+            <Chronometer
+                android:id="@+id/timer_0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="7sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:fontFeatureSettings="tnum"
+                android:visibility="gone"
+                android:textColor="@color/on_idle" />
+
+            <TextView
+                android:id="@+id/stopped_0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="7sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/stopped"
+                android:textColor="@color/on_idle" />
+        </FrameLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -120,43 +144,65 @@
                 android:src="@drawable/ic_play" />
 
             <Chronometer
-                android:id="@+id/timer_1"
+                android:id="@+id/total_running_1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center"
+                android:gravity="center_vertical|end"
                 android:maxLines="1"
                 android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:textStyle="bold"
                 android:visibility="gone"
                 android:textColor="@color/on_idle" />
 
             <TextView
-                android:id="@+id/today_1"
+                android:id="@+id/total_1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center"
+                android:gravity="center_vertical|end"
                 android:maxLines="1"
                 android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
                 android:text="@string/preview_time"
+                android:textStyle="bold"
                 android:textColor="@color/on_idle" />
         </LinearLayout>
 
-        <Chronometer
-            android:id="@+id/total_1"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:autoSizeMaxTextSize="12sp"
-            android:autoSizeMinTextSize="7sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:maxLines="1"
-            android:visibility="gone"
-            android:textColor="@color/on_idle" />
+            android:layout_height="16dp">
+
+            <Chronometer
+                android:id="@+id/timer_1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="7sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:fontFeatureSettings="tnum"
+                android:visibility="gone"
+                android:textColor="@color/on_idle" />
+
+            <TextView
+                android:id="@+id/stopped_1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="7sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/stopped"
+                android:textColor="@color/on_idle" />
+        </FrameLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -175,40 +221,50 @@
             android:importantForAccessibility="no"
             android:src="@drawable/ic_edit" />
 
+        <FrameLayout
+            android:id="@+id/sum_row"
+            android:layout_width="match_parent"
+            android:layout_height="26dp">
+
+            <Chronometer
+                android:id="@+id/sum_running"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="16sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:fontFeatureSettings="tnum"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:textColor="@color/on_idle" />
+
+            <TextView
+                android:id="@+id/sum"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="16sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:fontFeatureSettings="tnum"
+                android:text="@string/preview_time"
+                android:textStyle="bold"
+                android:textColor="@color/on_idle" />
+        </FrameLayout>
+
         <TextView
             android:id="@+id/sum_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="7sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
             android:maxLines="1"
             android:text="@string/today_label"
-            android:textColor="@color/on_idle"
-            android:textSize="12sp" />
-
-        <Chronometer
-            android:id="@+id/sum_running"
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:autoSizeMaxTextSize="14sp"
-            android:autoSizeMinTextSize="8sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:maxLines="1"
-            android:textStyle="bold"
-            android:visibility="gone"
-            android:textColor="@color/on_idle" />
-
-        <TextView
-            android:id="@+id/sum"
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:autoSizeMaxTextSize="14sp"
-            android:autoSizeMinTextSize="8sp"
-            android:autoSizeTextType="uniform"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/preview_time"
-            android:textStyle="bold"
             android:textColor="@color/on_idle" />
     </LinearLayout>
 </LinearLayout>
