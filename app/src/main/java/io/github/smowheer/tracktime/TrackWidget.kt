@@ -7,7 +7,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
@@ -30,7 +29,7 @@ class TrackWidget : AppWidgetProvider() {
     // Android also calls this after a reboot, which is when the timer needs a new base.
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         manager.updateAppWidget(ids, render(context))
-        scheduleRefresh(context)
+        refreshAtMidnight(context)
     }
 
     companion object {
@@ -54,53 +53,37 @@ class TrackWidget : AppWidgetProvider() {
             ),
         )
 
-        private const val HOUR = 3_600_000L
-
         /**
-         * Android's running timer writes 45:10, 1:45:10 or 10:45:10. This puts the missing zeros in
-         * front, so that a time always reads hh:mm:ss.
+         * Blanks as wide as the "0:" that Android's running timer leaves out below one hour. With them
+         * a time keeps its text size and its digits keep their place.
          */
-        fun runningFormat(millis: Long): String = when {
-            millis < HOUR -> "00:%s"
-            millis < 10 * HOUR -> "0%s"
-            else -> "%s"
-        }
+        private const val NO_HOURS = "\u2007\u2008"
+
+        /** Written the same way as Android's running timer, so starting it changes nothing. */
+        fun widgetTime(seconds: Long): String =
+            (if (seconds < 3600) NO_HOURS else "") + formatDuration(seconds)
 
         fun refresh(context: Context) {
             AppWidgetManager.getInstance(context)
                 .updateAppWidget(ComponentName(context, TrackWidget::class.java), render(context))
-            scheduleRefresh(context)
+            refreshAtMidnight(context)
         }
 
         /**
-         * The next moment the widget has to be redrawn: midnight, when a running timer stops and
-         * today's totals start again, or earlier when a counting time needs another [runningFormat].
+         * At midnight a running timer stops and today's totals start again. If the phone sleeps then,
+         * this waits until it wakes.
          */
-        fun nextRefresh(store: TimeStore, now: Long): Long {
-            val midnight = midnight(now, daysAhead = 1)
-            val running = store.running() ?: return midnight
-            val elapsed = maxOf(0, now - running.start)
-            val finished = List(TimeStore.TRACKERS) { store.todaySeconds(it, now) * 1000 }
-            val counting = listOf(elapsed, finished[running.tracker] + elapsed, finished.sum() + elapsed)
-            return counting
-                .flatMap { millis -> listOf(HOUR, 10 * HOUR).filter { it > millis }.map { now + it - millis } }
-                .plus(midnight).min()
-        }
-
-        /** If the phone sleeps at that moment, this waits until it wakes. */
-        private fun scheduleRefresh(context: Context) {
+        private fun refreshAtMidnight(context: Context) {
             val intent = PendingIntent.getBroadcast(
                 context, 0, Intent(context, TrackWidget::class.java).setAction(ACTION_REFRESH),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
-            val alarms = context.getSystemService(AlarmManager::class.java)
-            val time = nextRefresh(TimeStore(context), System.currentTimeMillis())
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
-                alarms.setExact(AlarmManager.RTC, time, intent)
-            } else {
-                // Android 12 lets the user take the permission away. This is the shortest window without it.
-                alarms.setWindow(AlarmManager.RTC, time, 10 * 60_000L, intent)
-            }
+            context.getSystemService(AlarmManager::class.java)
+                .setWindow(
+                    AlarmManager.RTC, midnight(System.currentTimeMillis(), daysAhead = 1),
+                    10 * 60_000L, // The shortest window that Android allows without a permission.
+                    intent,
+                )
         }
 
         fun render(context: Context): RemoteViews {
@@ -116,18 +99,15 @@ class TrackWidget : AppWidgetProvider() {
                 views.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
 
             // The launcher counts up by itself from this base, so the app need not keep running.
-            fun count(id: Int, millis: Long, format: String) {
-                // Only a new base redraws the text at once, so the format has to be there before it.
-                views.setString(id, "setFormat", format)
+            fun count(id: Int, millis: Long, format: String?) =
                 views.setChronometer(id, SystemClock.elapsedRealtime() - millis, format, true)
-            }
 
             /** Fills a pair of views in the same place: one that counts and one that stands still. */
             fun total(counting: Int, still: Int, active: Boolean, millis: Long) {
                 show(counting, active)
                 show(still, !active)
-                views.setTextViewText(still, formatDuration(millis / 1000))
-                if (active) count(counting, millis, runningFormat(millis))
+                views.setTextViewText(still, widgetTime(millis / 1000))
+                if (active) count(counting, millis, if (millis < 3_600_000) "$NO_HOURS%s" else null)
                 else views.setChronometer(counting, 0, null, false)
             }
 
@@ -155,7 +135,7 @@ class TrackWidget : AppWidgetProvider() {
                     total(ids.totalRunning, ids.total, active, today)
                     show(ids.timer, active)
                     show(ids.stopped, !active)
-                    if (active) count(ids.timer, elapsed, context.getString(R.string.now_running, runningFormat(elapsed)))
+                    if (active) count(ids.timer, elapsed, context.getString(R.string.now_running))
                     else views.setChronometer(ids.timer, 0, null, false)
                 } else {
                     // Only the current timer, in the place of the total.

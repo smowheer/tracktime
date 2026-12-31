@@ -4,7 +4,7 @@
     <string name="default_name">Employer %1$d</string>
     <string name="preview_name_1">Employer 1</string>
     <string name="preview_name_2">Employer 2</string>
-    <string name="preview_time" translatable="false">00:00:00</string>
+    <string name="preview_time" translatable="false">0:00:00</string>
     <string name="today_label">Today</string>
     <string name="now_running">Now %s</string>
     <string name="stopped">Stopped</string>

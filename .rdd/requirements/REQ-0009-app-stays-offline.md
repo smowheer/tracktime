@@ -21,4 +21,4 @@ Approved by Smowheer on 2026-12-31
 
 ## Verification
 
-- AC-1: Review in [RDD reviews](../../docs/rdd-reviews.md) on 2026-12-31 at `fe366fb`
+- AC-1: Review in [RDD reviews](../../docs/rdd-reviews.md) on 2026-12-31 at `df9cee3`

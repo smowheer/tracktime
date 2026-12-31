@@ -16,7 +16,7 @@
         android:background="@drawable/button_idle"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="5dp">
+        android:paddingHorizontal="6dp">
 
         <TextView
             android:id="@+id/name_0"
@@ -39,8 +39,8 @@
 
             <ImageView
                 android:id="@+id/icon_0"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_play" />
 
@@ -115,7 +115,7 @@
         android:background="@drawable/button_idle"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="5dp">
+        android:paddingHorizontal="6dp">
 
         <TextView
             android:id="@+id/name_1"
@@ -138,8 +138,8 @@
 
             <ImageView
                 android:id="@+id/icon_1"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_play" />
 
@@ -213,7 +213,7 @@
         android:contentDescription="@string/open_app"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="3dp">
+        android:paddingHorizontal="4dp">
 
         <ImageView
             android:layout_width="20dp"

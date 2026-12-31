@@ -86,7 +86,7 @@ class TrackWidgetTest {
         assertEquals(View.VISIBLE, timer.visibility)
         assertTrue(SystemClock.elapsedRealtime() - timer.base in elapsed..elapsed + 5_000)
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
-        assertEquals("00:00:00", view.findViewById<TextView>(R.id.total_0).text.toString())
+        assertEquals("00:00", view.findViewById<TextView>(R.id.total_0).text.trim().toString())
     }
 
     @Test
@@ -230,8 +230,8 @@ class TrackWidgetTest {
             store.toggle(tracker, day + seconds * 1000)
         }
         val view = widget()
-        fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
-        assertEquals(listOf("00:01:00", "00:00:05", "00:01:05"), listOf(R.id.total_0, R.id.total_1, R.id.sum).map(::text))
+        fun text(id: Int) = view.findViewById<TextView>(id).text.trim().toString()
+        assertEquals(listOf("01:00", "00:05", "01:05"), listOf(R.id.total_0, R.id.total_1, R.id.sum).map(::text))
         assertEquals("Stopped", text(R.id.stopped_0))
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
     }
@@ -250,11 +250,8 @@ class TrackWidgetTest {
         assertTrue(counted(view, R.id.timer_0) - sinceMidnight in 0..5)
         assertTrue(counted(view, R.id.total_running_0) - (sinceMidnight + 60) in 0..5)
         assertTrue(counted(view, R.id.sum_running) - (sinceMidnight + 65) in 0..5)
-        val shown = listOf(R.id.timer_0, R.id.total_running_0, R.id.sum_running)
-            .map { view.findViewById<TextView>(it).text.toString() }
-        assertTrue("$shown", shown.first().startsWith("Now "))
-        for (text in shown) assertTrue("$shown", text.removePrefix("Now ").matches(Regex("""\d\d:\d\d:\d\d""")))
-        assertEquals("00:00:05", view.findViewById<TextView>(R.id.total_1).text.toString())
+        assertEquals("Now %s", view.findViewById<Chronometer>(R.id.timer_0).format)
+        assertEquals("00:05", view.findViewById<TextView>(R.id.total_1).text.trim().toString())
     }
 
     /** Lays the widget out in a 3x1 cell and returns the box of each view inside it. */
@@ -295,32 +292,13 @@ class TrackWidgetTest {
     }
 
     @Test
-    fun `times read hh mm ss, stopped and running`() {
-        val times = mapOf(
-            0L to "00:00:00", 2_710L to "00:45:10", 3_599L to "00:59:59", 3_600L to "01:00:00",
-            35_999L to "09:59:59", 36_000L to "10:00:00", 45_296L to "12:34:56",
-        )
-        for ((seconds, text) in times) {
-            assertEquals(text, formatDuration(seconds))
+    fun `a total is written the same way stopped and running`() {
+        for (seconds in listOf(0L, 59L, 2_710L, 3_599L, 3_600L, 11_560L)) {
             val chronometer = Chronometer(context)
-            chronometer.format = TrackWidget.runningFormat(seconds * 1000)
+            if (seconds < 3600) chronometer.format = "\u2007\u2008%s"
             chronometer.base = SystemClock.elapsedRealtime() - seconds * 1000
-            assertEquals(text, chronometer.text.toString())
+            assertEquals(chronometer.text.toString(), TrackWidget.widgetTime(seconds))
         }
-    }
-
-    @Test
-    fun `widget is redrawn when a running time reaches 1 or 10 hours`() {
-        val start = midnight(noon) + hour
-        store.toggle(1, start - 1_200_000)
-        store.toggle(1, start) // 20 minutes for the other employer.
-        store.toggle(0, start)
-        fun next(now: Long) = TrackWidget.nextRefresh(store, now) - start
-        assertEquals(hour - 1_200_000, next(start)) // The sum.
-        assertEquals(hour, next(start + hour - 1_200_000)) // The timer and its total.
-        assertEquals(10 * hour - 1_200_000, next(start + hour))
-        assertEquals(10 * hour, next(start + 10 * hour - 1_200_000))
-        assertEquals(23 * hour, next(start + 10 * hour)) // Midnight.
     }
 
     private val lastNight = midnight(System.currentTimeMillis())
@@ -332,7 +310,7 @@ class TrackWidgetTest {
         TrackWidget.refresh(context)
         assertNull(store.running())
         assertEquals(listOf(overnight), store.sessions())
-        assertEquals("00:00:00", widget().findViewById<TextView>(R.id.total_0).text.toString())
+        assertEquals("00:00", widget().findViewById<TextView>(R.id.total_0).text.trim().toString())
     }
 
     @Test
@@ -387,7 +365,7 @@ class TrackWidgetTest {
 
     @Test
     fun `durations show seconds`() {
-        assertEquals("03:05:09", formatDuration(3 * 3600 + 5 * 60 + 9))
-        assertEquals("00:00:07", formatDuration(7))
+        assertEquals("3:05:09", formatDuration(3 * 3600 + 5 * 60 + 9))
+        assertEquals("00:07", formatDuration(7))
     }
 }

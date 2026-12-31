@@ -1,6 +1,7 @@
 package io.github.smowheer.tracktime
 
 import android.content.Context
+import android.text.format.DateUtils
 import java.time.Instant
 import java.time.ZoneId
 
@@ -159,6 +160,5 @@ fun midnight(now: Long, zone: ZoneId = ZoneId.systemDefault(), daysAhead: Long =
     Instant.ofEpochMilli(now).atZone(zone).toLocalDate().plusDays(daysAhead)
         .atStartOfDay(zone).toInstant().toEpochMilli()
 
-/** 3 h 5 min 9 s becomes "03:05:09". */
-fun formatDuration(seconds: Long): String =
-    "%02d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60)
+/** Android's own format, the same as a running timer's: 45:10, and from one hour on 1:45:10. */
+fun formatDuration(seconds: Long): String = DateUtils.formatElapsedTime(seconds)
