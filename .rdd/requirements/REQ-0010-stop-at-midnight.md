@@ -5,7 +5,7 @@ left running by accident.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 

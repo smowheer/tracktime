@@ -5,7 +5,7 @@ stay in place, so that the eye finds the same thing in the same spot.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
@@ -24,5 +24,5 @@ Proposed
 - AC-1: Unverified: needs a look at the owner's phone.
 - AC-2: Unverified: needs a look at the owner's phone.
 - AC-3: Unverified: needs a look at the owner's phone.
-- AC-4: Unverified: known failure in version 0.4. A redesign is planned.
-- AC-5: Unverified: known failure in version 0.4. A redesign is planned.
+- AC-4: Unverified: known failure in version 0.4. The redesign and its test are in pull request 5, which is not merged yet.
+- AC-5: Unverified: known failure in version 0.4. The redesign and its test are in pull request 5, which is not merged yet.

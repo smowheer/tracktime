@@ -4,7 +4,7 @@ Tracked times shall survive everything that normally happens to an app on a phon
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2026-12-31
 
 ## Goal
 
