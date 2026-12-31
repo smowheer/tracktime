@@ -73,9 +73,14 @@ class TimeStore(private val context: Context) {
     /**
      * Stops [tracker] if it is running, otherwise starts it. Only one tracker runs at a time, so
      * starting one also stops the other. Everything is written in one commit, so no time is lost.
+     *
+     * A timer from an earlier day has already ended at midnight, even if the widget has not shown that
+     * yet. Pressing its button then only stops it, as the user meant, and does not start a new one.
      */
     @Synchronized
     fun toggle(tracker: Int, now: Long = System.currentTimeMillis()) {
+        val stopped = stopAtMidnight(now)
+        if (stopped == tracker) return
         val running = running()
         val edit = prefs.edit()
         if (running != null) {
@@ -88,6 +93,22 @@ class TimeStore(private val context: Context) {
             edit.putInt(RUNNING, tracker).putLong(STARTED, now)
         }
         edit.commit()
+    }
+
+    /**
+     * Ends a timer that was started on an earlier day at the midnight after its start, however late
+     * this is called. Returns the tracker that it stopped, or null.
+     */
+    @Synchronized
+    fun stopAtMidnight(now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): Int? {
+        val running = running() ?: return null
+        val end = midnight(running.start, zone, daysAhead = 1)
+        if (now < end) return null
+        prefs.edit()
+            .putString(SESSIONS, format(sessions() + Session(running.tracker, running.start, end)))
+            .remove(RUNNING).remove(STARTED)
+            .commit()
+        return running.tracker
     }
 
     /** Replaces [old] with [new], or deletes it if [new] is null. */

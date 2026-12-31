@@ -50,7 +50,10 @@ class TrackWidget : AppWidgetProvider() {
             refreshAtMidnight(context)
         }
 
-        /** Today's totals start again at midnight. If the phone sleeps then, this waits until it wakes. */
+        /**
+         * At midnight a running timer stops and today's totals start again. If the phone sleeps then,
+         * this waits until it wakes.
+         */
         private fun refreshAtMidnight(context: Context) {
             val intent = PendingIntent.getBroadcast(
                 context, 0, Intent(context, TrackWidget::class.java).setAction(ACTION_REFRESH),
@@ -66,12 +69,12 @@ class TrackWidget : AppWidgetProvider() {
 
         fun render(context: Context): RemoteViews {
             val store = TimeStore(context)
+            store.stopAtMidnight()
             val running = store.running()
             val views = RemoteViews(context.packageName, R.layout.track_widget)
             val now = System.currentTimeMillis()
             val finished = List(TimeStore.TRACKERS) { store.todaySeconds(it, now) * 1000 }
-            // The part of the running timer that belongs to today.
-            val runningToday = running?.let { maxOf(0, now - maxOf(it.start, midnight(now))) } ?: 0
+            val elapsed = running?.let { maxOf(0, now - it.start) } ?: 0
 
             // The launcher counts up by itself from this base, so the app need not keep running.
             fun count(id: Int, millis: Long, format: String? = null) =
@@ -103,8 +106,8 @@ class TrackWidget : AppWidgetProvider() {
                 show(ids.total, active && store.showToday)
                 show(ids.today, !active)
                 if (active) {
-                    count(ids.timer, maxOf(0, now - running!!.start))
-                    count(ids.total, finished[i] + runningToday, context.getString(R.string.today_running))
+                    count(ids.timer, elapsed)
+                    count(ids.total, finished[i] + elapsed, context.getString(R.string.today_running))
                 } else {
                     views.setChronometer(ids.timer, 0, null, false)
                     views.setChronometer(ids.total, 0, null, false)
@@ -123,7 +126,7 @@ class TrackWidget : AppWidgetProvider() {
             show(R.id.sum, store.showToday && running == null)
             show(R.id.sum_running, store.showToday && running != null)
             views.setTextViewText(R.id.sum, formatDuration(finished.sum() / 1000))
-            if (running != null) count(R.id.sum_running, finished.sum() + runningToday)
+            if (running != null) count(R.id.sum_running, finished.sum() + elapsed)
             else views.setChronometer(R.id.sum_running, 0, null, false)
             views.setOnClickPendingIntent(R.id.open_app, openAppPendingIntent(context))
             return views

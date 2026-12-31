@@ -3,7 +3,7 @@ A Claude-developed Android home screen widget for simple time tracking.
 
 The widget has two buttons, one per employer. Press a button to start its timer, and press the same
 button again to stop it. Only one timer runs at a time: pressing the other button stops the first
-timer and starts the second.
+timer and starts the second. A timer that is still running at midnight stops at 00:00:00.
 
 The widget is 3 cells wide and 1 high. A stopped button shows that employer's total for today. A running
 button shows the current timer, with today's total below it. The pencil on the right shows the sum of

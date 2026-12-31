@@ -20,7 +20,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Instant
-import java.time.ZoneOffset
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [26, 35])
@@ -44,10 +43,10 @@ class TrackWidgetTest {
      * Clicks a button in the drawn widget, then delivers the broadcast it sent to the receiver that
      * the manifest declares for it. Robolectric does not do that last step for manifest receivers.
      */
-    private fun press(button: Int) {
+    private fun press(button: Int, drawn: View = widget()) {
         val app = shadowOf(RuntimeEnvironment.getApplication())
         app.clearBroadcastIntents()
-        widget().findViewById<View>(button).performClick()
+        drawn.findViewById<View>(button).performClick()
         shadowOf(Looper.getMainLooper()).idle()
         val sent = app.broadcastIntents.single()
         val receiver = context.packageManager.queryBroadcastReceivers(sent, 0).single().activityInfo.name
@@ -104,12 +103,14 @@ class TrackWidgetTest {
 
     @Test
     fun `today counts only time after midnight`() {
-        store.toggle(0, noon - 13 * hour) // 23:00 the day before
-        store.toggle(0, noon - 10 * hour) // 02:00
-        store.toggle(0, noon - hour)
-        store.toggle(0, noon)
-        assertEquals(3 * 3600L, store.todaySeconds(0, noon, ZoneOffset.UTC))
-        assertEquals(0L, store.todaySeconds(1, noon, ZoneOffset.UTC))
+        val day = midnight(noon)
+        store.toggle(0, day)
+        store.toggle(0, day + 2 * hour)
+        store.change(store.sessions().single(), Session(0, day - hour, day + 2 * hour)) // Edited by hand.
+        store.toggle(0, day + 3 * hour)
+        store.toggle(0, day + 4 * hour)
+        assertEquals(3 * 3600L, store.todaySeconds(0, day + 5 * hour))
+        assertEquals(0L, store.todaySeconds(1, day + 5 * hour))
     }
 
     @Test
@@ -230,21 +231,67 @@ class TrackWidgetTest {
     }
 
     @Test
-    fun `running widget counts today's part in the totals`() {
+    fun `running widget counts the timer in the totals`() {
         val now = System.currentTimeMillis()
         val day = midnight(now)
         store.toggle(0, day)
         store.toggle(0, day + 60_000)
         store.toggle(1, day)
         store.toggle(1, day + 5_000)
-        store.toggle(0, day - hour) // Started before midnight.
+        store.toggle(0, day)
         val sinceMidnight = (now - day) / 1000
         val view = widget()
-        assertTrue(counted(view, R.id.timer_0) - (sinceMidnight + 3600) in 0..5)
+        assertTrue(counted(view, R.id.timer_0) - sinceMidnight in 0..5)
         assertTrue(counted(view, R.id.total_0) - (sinceMidnight + 60) in 0..5)
         assertTrue(counted(view, R.id.sum_running) - (sinceMidnight + 65) in 0..5)
         assertEquals("Today %s", view.findViewById<Chronometer>(R.id.total_0).format)
         assertEquals("0:00:05", view.findViewById<TextView>(R.id.today_1).text.toString())
+    }
+
+    private val lastNight = midnight(System.currentTimeMillis())
+    private val overnight = Session(0, lastNight - hour, lastNight)
+
+    @Test
+    fun `timer left running stops at midnight when the widget refreshes`() {
+        store.toggle(0, lastNight - hour)
+        TrackWidget.refresh(context)
+        assertNull(store.running())
+        assertEquals(listOf(overnight), store.sessions())
+        assertEquals("0:00:00", widget().findViewById<TextView>(R.id.today_0).text.toString())
+    }
+
+    @Test
+    fun `timer left running for days still stops at its first midnight`() {
+        store.toggle(0, midnight(noon) - hour)
+        assertEquals(0, store.stopAtMidnight(noon + 72 * hour))
+        assertEquals(listOf(Session(0, midnight(noon) - hour, midnight(noon))), store.sessions())
+    }
+
+    @Test
+    fun `timer keeps running until midnight`() {
+        val nextMidnight = midnight(noon, daysAhead = 1)
+        store.toggle(0, noon)
+        assertNull(store.stopAtMidnight(nextMidnight - 1))
+        assertEquals(Running(0, noon), store.running())
+        assertEquals(0, store.stopAtMidnight(nextMidnight))
+        assertNull(store.running())
+    }
+
+    @Test
+    fun `pressing the button of an overnight timer only stops it`() {
+        val stale = widget() // Drawn before midnight.
+        store.toggle(0, lastNight - hour)
+        press(R.id.button_0, stale)
+        assertNull(store.running())
+        assertEquals(listOf(overnight), store.sessions())
+    }
+
+    @Test
+    fun `pressing the other button after midnight starts it`() {
+        store.toggle(0, lastNight - hour)
+        store.toggle(1, lastNight + 1_000)
+        assertEquals(Running(1, lastNight + 1_000), store.running())
+        assertEquals(listOf(overnight), store.sessions())
     }
 
     @Test
