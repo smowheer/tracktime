@@ -10,7 +10,8 @@ button shows the current timer, with today's total below it. The pencil on the r
 both and opens the app, which lists the tracked times. Tap an entry there to change its employer, start or end,
 or to delete it. In the app's settings you can name the buttons, pick their colors, hide today's totals,
 add the widget to the home screen, and delete all tracked times.
-All data stays on the phone. Android 8.0 or later is required.
+The app has no internet access. If the phone's own backup is on, Android may include the tracked times
+in it. Android 8.0 or later is required.
 
 ## Build
 

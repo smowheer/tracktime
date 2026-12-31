@@ -1,7 +1,7 @@
 # G-0001: Track work time for two employers without effort
 
-Someone who works for two employers knows how long they worked for each. Recording it takes so
-little effort that they do it every time. Simplicity comes before features.
+Someone who works for two employers knows at the end of the workday how long they worked for each.
+Recording it takes so little effort that they do it every time. Simplicity comes before features.
 
 ## Status
 
@@ -27,4 +27,4 @@ Proposed
 - [REQ-0006: Show seconds everywhere](../requirements/REQ-0006-show-seconds.md)
 - [REQ-0007: Offer basic settings](../requirements/REQ-0007-basic-settings.md)
 - [REQ-0008: Never lose or corrupt tracked times](../requirements/REQ-0008-keep-tracked-times.md)
-- [REQ-0009: Keep the data on the phone](../requirements/REQ-0009-data-stays-on-phone.md)
+- [REQ-0009: Keep the app offline](../requirements/REQ-0009-app-stays-offline.md)
