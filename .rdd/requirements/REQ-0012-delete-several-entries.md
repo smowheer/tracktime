@@ -21,9 +21,9 @@ Proposed
 
 ## Verification
 
-- AC-1: Unverified: not built yet.
-- AC-2: Unverified: not built yet.
-- AC-3: Unverified: not built yet.
-- AC-4: Unverified: not built yet.
-- AC-5: Unverified: not built yet.
-- AC-6: Unverified: not built yet.
+- AC-1: Test `selected entries are deleted together after one confirmation` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-2: Test `selected entries are deleted together after one confirmation` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-3: Test `selected entries are deleted together after one confirmation` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-4: Test `selected entries are deleted together after one confirmation` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-5: Test `selecting can be cancelled` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-6: Test `closing a day unselects its entries` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)

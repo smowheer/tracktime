@@ -122,6 +122,14 @@ class TimeStore(private val context: Context) {
         prefs.edit().putString(SESSIONS, format(all)).commit()
     }
 
+    /** Deletes the given entries in one go. */
+    @Synchronized
+    fun delete(entries: Collection<Session>) {
+        val left = sessions().toMutableList()
+        for (entry in entries) left.remove(entry)
+        prefs.edit().putString(SESSIONS, format(left)).commit()
+    }
+
     /** Corrects the running timer, or discards it if [new] is null. Does nothing if it has stopped. */
     @Synchronized
     fun changeRunning(old: Running, new: Running?) {

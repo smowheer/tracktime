@@ -23,9 +23,10 @@ Proposed
 
 ## Verification
 
-- AC-1: Unverified: not built yet.
-- AC-2: Unverified: not built yet.
-- AC-3: Unverified: not built yet.
-- AC-4: Unverified: not built yet.
-- AC-5: Unverified: not built yet.
-- AC-6: Unverified: not built yet.
+- AC-1: Test `each day shows its totals and breaks` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-2: Test `only today is open at first and tapping a day opens or closes it` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-3: Test `only today is open at first and tapping a day opens or closes it` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-4: Test `today's summary counts the running timer up` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-5: Test `each day shows its totals and breaks` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-5: Test `overlapping entries add no break and hide none` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-6: Test `break ends when a timer starts and not before` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)

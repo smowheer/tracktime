@@ -34,4 +34,4 @@ Proposed
 - AC-6: Test `deleting asks first and removes only that entry` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-7: Test `running timer can be discarded from the list` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-8: Test `running timer can be corrected or discarded` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
-- AC-9: Unverified: not built yet.
+- AC-9: Test `entry across midnight is refused` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
