@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="idle">#2B3135</color>
-    <color name="on_idle">#ECEFF1</color>
     <color name="selected">#1F3D5C</color>
 </resources>

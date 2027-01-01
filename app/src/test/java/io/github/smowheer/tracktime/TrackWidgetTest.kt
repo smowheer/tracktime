@@ -3,7 +3,10 @@ package io.github.smowheer.tracktime
 import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
 import android.os.Looper
 import android.os.SystemClock
 import android.view.Gravity
@@ -313,6 +316,20 @@ class TrackWidgetTest {
         check()
         store.toggle(1)
         check()
+    }
+
+    @Test
+    fun `widget is dark in the light and the dark theme`() {
+        for (night in listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES)) {
+            val config = Configuration(context.resources.configuration)
+            config.uiMode = config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
+            val themed = context.createConfigurationContext(config)
+            val view = TrackWidget.render(context).apply(themed, FrameLayout(themed))
+            val card = (view.background as GradientDrawable).color!!.defaultColor
+            val text = view.findViewById<TextView>(R.id.total_0).currentTextColor
+            assertTrue(Color.luminance(card) < 0.05)
+            assertTrue(Color.luminance(text) > 0.5)
+        }
     }
 
     @Test
