@@ -5,7 +5,7 @@ worked and the time spent on breaks can be read at a glance, also the day after.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-01
 
 ## Goal
 

@@ -4,7 +4,7 @@ Several incorrect entries shall be deletable in one go.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-01
 
 ## Goal
 
