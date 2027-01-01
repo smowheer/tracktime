@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Looper
 import android.os.SystemClock
 import android.view.Gravity
@@ -319,16 +320,27 @@ class TrackWidgetTest {
     }
 
     @Test
-    fun `widget is dark in the light and the dark theme`() {
-        for (night in listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES)) {
+    fun `widget follows the light and the dark theme`() {
+        val (light, dark) = listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES).map { night ->
             val config = Configuration(context.resources.configuration)
             config.uiMode = config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
-            val themed = context.createConfigurationContext(config)
-            val view = TrackWidget.render(context).apply(themed, FrameLayout(themed))
+            context.createConfigurationContext(config)
+        }
+        /** The brightness of the card and of its text. */
+        fun brightness(drawn: Context, shown: Context): Pair<Float, Float> {
+            val view = TrackWidget.render(drawn).apply(shown, FrameLayout(shown))
             val card = (view.background as GradientDrawable).color!!.defaultColor
-            val text = view.findViewById<TextView>(R.id.total_0).currentTextColor
-            assertTrue(Color.luminance(card) < 0.05)
-            assertTrue(Color.luminance(text) > 0.5)
+            return Color.luminance(card) to Color.luminance(view.findViewById<TextView>(R.id.total_0).currentTextColor)
+        }
+        // From Android 12 on, the theme can also change while the widget is not drawn again.
+        val drawnInEither = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        for (drawn in if (drawnInEither) listOf(light, dark) else listOf(light)) {
+            val (card, text) = brightness(drawn, light)
+            assertTrue(card > 0.5 && text < 0.05)
+        }
+        for (drawn in if (drawnInEither) listOf(light, dark) else listOf(dark)) {
+            val (card, text) = brightness(drawn, dark)
+            assertTrue(card < 0.05 && text > 0.5)
         }
     }
 

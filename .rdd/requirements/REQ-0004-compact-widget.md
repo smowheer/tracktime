@@ -20,7 +20,7 @@ Proposed
 - AC-5: Starting or stopping a timer does not move any name, total, or sum.
 - AC-6: Names, times, totals, and the sum are always centered, also when a time reaches one hour.
 - AC-7: The two buttons and the Today part look like one connected widget.
-- AC-8: The widget is always dark, also when the phone uses its light theme.
+- AC-8: The widget follows the phone's light or dark theme.
 
 ## Verification
 
@@ -31,4 +31,4 @@ Proposed
 - AC-5: Test `starting or stopping a timer moves no name, total or sum` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
 - AC-6: Test `names, times, totals and the sum are always centered` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
 - AC-7: Unverified: needs a look at the owner's phone.
-- AC-8: Test `widget is dark in the light and the dark theme` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-8: Test `widget follows the light and the dark theme` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)

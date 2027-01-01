@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shows nothing but the touch, so the card behind it stays one piece. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#40FFFFFF">
+    android:color="#40808080">
     <item
         android:id="@android:id/mask"
         android:bottom="4dp"
