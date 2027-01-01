@@ -39,6 +39,8 @@ assigned a runner to an earlier check and the owner had it removed. Run
 - [REQ-0008: Never lose or corrupt tracked times](requirements/REQ-0008-keep-tracked-times.md)
 - [REQ-0009: Keep the app offline](requirements/REQ-0009-app-stays-offline.md)
 - [REQ-0010: Stop a running timer at midnight](requirements/REQ-0010-stop-at-midnight.md)
+- [REQ-0011: Summarize each day in the history](requirements/REQ-0011-history-by-day.md)
+- [REQ-0012: Delete several entries at once](requirements/REQ-0012-delete-several-entries.md)
 
 ## ADRs
 

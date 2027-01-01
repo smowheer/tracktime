@@ -38,30 +38,20 @@ class TrackWidget : AppWidgetProvider() {
         const val EXTRA_TRACKER = "tracker"
 
         private class Ids(
-            val button: Int, val icon: Int, val name: Int,
+            val button: Int, val name: Int,
             val total: Int, val totalRunning: Int, val timer: Int, val stopped: Int,
         )
 
         private val buttons = listOf(
             Ids(
-                R.id.button_0, R.id.icon_0, R.id.name_0,
+                R.id.button_0, R.id.name_0,
                 R.id.total_0, R.id.total_running_0, R.id.timer_0, R.id.stopped_0,
             ),
             Ids(
-                R.id.button_1, R.id.icon_1, R.id.name_1,
+                R.id.button_1, R.id.name_1,
                 R.id.total_1, R.id.total_running_1, R.id.timer_1, R.id.stopped_1,
             ),
         )
-
-        /**
-         * Blanks as wide as the "0:" that Android's running timer leaves out below one hour. With them
-         * a time keeps its text size and its digits keep their place.
-         */
-        private const val NO_HOURS = "\u2007\u2008"
-
-        /** Written the same way as Android's running timer, so starting it changes nothing. */
-        fun widgetTime(seconds: Long): String =
-            (if (seconds < 3600) NO_HOURS else "") + formatDuration(seconds)
 
         fun refresh(context: Context) {
             AppWidgetManager.getInstance(context)
@@ -99,15 +89,15 @@ class TrackWidget : AppWidgetProvider() {
                 views.setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
 
             // The launcher counts up by itself from this base, so the app need not keep running.
-            fun count(id: Int, millis: Long, format: String?) =
+            fun count(id: Int, millis: Long, format: String? = null) =
                 views.setChronometer(id, SystemClock.elapsedRealtime() - millis, format, true)
 
             /** Fills a pair of views in the same place: one that counts and one that stands still. */
             fun total(counting: Int, still: Int, active: Boolean, millis: Long) {
                 show(counting, active)
                 show(still, !active)
-                views.setTextViewText(still, widgetTime(millis / 1000))
-                if (active) count(counting, millis, if (millis < 3_600_000) "$NO_HOURS%s" else null)
+                views.setTextViewText(still, formatDuration(millis / 1000))
+                if (active) count(counting, millis)
                 else views.setChronometer(counting, 0, null, false)
             }
 
@@ -120,10 +110,8 @@ class TrackWidget : AppWidgetProvider() {
                     ids.button, "setBackgroundResource",
                     if (active) store.color(i).background else R.drawable.button_idle,
                 )
-                views.setImageViewResource(ids.icon, if (active) R.drawable.ic_stop else R.drawable.ic_play)
                 val color = context.getColor(if (active) R.color.on_running else R.color.on_idle)
                 for (id in listOf(ids.name, ids.total, ids.totalRunning, ids.timer, ids.stopped)) views.setTextColor(id, color)
-                views.setInt(ids.icon, "setColorFilter", color)
                 views.setContentDescription(
                     ids.button,
                     context.getString(if (active) R.string.stop_name else R.string.start_name, name),

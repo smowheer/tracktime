@@ -62,6 +62,7 @@ class EntryDialog(
             val entry = Entry(employer.selectedItemPosition, startField.millis(), endField?.millis())
             val problem = when {
                 entry.end != null && entry.end < entry.start -> R.string.end_before_start
+                entry.end != null && entry.end > midnight(entry.start, daysAhead = 1) -> R.string.crosses_midnight
                 entry.end == null && entry.start > System.currentTimeMillis() -> R.string.start_in_future
                 else -> null
             }
