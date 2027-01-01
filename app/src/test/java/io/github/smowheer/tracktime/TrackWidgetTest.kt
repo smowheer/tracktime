@@ -3,7 +3,11 @@ package io.github.smowheer.tracktime
 import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Looper
 import android.os.SystemClock
 import android.view.Gravity
@@ -313,6 +317,31 @@ class TrackWidgetTest {
         check()
         store.toggle(1)
         check()
+    }
+
+    @Test
+    fun `widget follows the light and the dark theme`() {
+        val (light, dark) = listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES).map { night ->
+            val config = Configuration(context.resources.configuration)
+            config.uiMode = config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
+            context.createConfigurationContext(config)
+        }
+        /** The brightness of the card and of its text. */
+        fun brightness(drawn: Context, shown: Context): Pair<Float, Float> {
+            val view = TrackWidget.render(drawn).apply(shown, FrameLayout(shown))
+            val card = (view.background as GradientDrawable).color!!.defaultColor
+            return Color.luminance(card) to Color.luminance(view.findViewById<TextView>(R.id.total_0).currentTextColor)
+        }
+        // From Android 12 on, the theme can also change while the widget is not drawn again.
+        val drawnInEither = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        for (drawn in if (drawnInEither) listOf(light, dark) else listOf(light)) {
+            val (card, text) = brightness(drawn, light)
+            assertTrue(card > 0.5 && text < 0.05)
+        }
+        for (drawn in if (drawnInEither) listOf(light, dark) else listOf(dark)) {
+            val (card, text) = brightness(drawn, dark)
+            assertTrue(card < 0.05 && text > 0.5)
+        }
     }
 
     @Test

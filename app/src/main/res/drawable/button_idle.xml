@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Shows nothing but the touch, so the card behind it stays one piece. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="#40808080">
-    <item>
+    <item
+        android:id="@android:id/mask"
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
         <shape android:shape="rectangle">
-            <solid android:color="@color/idle" />
-            <corners android:radius="16dp" />
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="20dp" />
         </shape>
     </item>
 </ripple>

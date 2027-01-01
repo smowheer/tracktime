@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
@@ -110,8 +111,12 @@ class TrackWidget : AppWidgetProvider() {
                     ids.button, "setBackgroundResource",
                     if (active) store.color(i).background else R.drawable.button_idle,
                 )
-                val color = context.getColor(if (active) R.color.on_running else R.color.on_idle)
-                for (id in listOf(ids.name, ids.total, ids.totalRunning, ids.timer, ids.stopped)) views.setTextColor(id, color)
+                val color = if (active) R.color.on_running else R.color.on_idle
+                for (id in listOf(ids.name, ids.total, ids.totalRunning, ids.timer, ids.stopped)) {
+                    // Given as a resource, the color changes together with the phone's theme.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) views.setColor(id, "setTextColor", color)
+                    else views.setTextColor(id, context.getColor(color))
+                }
                 views.setContentDescription(
                     ids.button,
                     context.getString(if (active) R.string.stop_name else R.string.start_name, name),
