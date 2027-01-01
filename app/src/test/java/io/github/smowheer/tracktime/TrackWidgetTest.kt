@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.Rect
 import android.os.Looper
 import android.os.SystemClock
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
@@ -86,7 +87,7 @@ class TrackWidgetTest {
         assertEquals(View.VISIBLE, timer.visibility)
         assertTrue(SystemClock.elapsedRealtime() - timer.base in elapsed..elapsed + 5_000)
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
-        assertEquals("00:00", view.findViewById<TextView>(R.id.total_0).text.trim().toString())
+        assertEquals("00:00", view.findViewById<TextView>(R.id.total_0).text.toString())
     }
 
     @Test
@@ -230,7 +231,7 @@ class TrackWidgetTest {
             store.toggle(tracker, day + seconds * 1000)
         }
         val view = widget()
-        fun text(id: Int) = view.findViewById<TextView>(id).text.trim().toString()
+        fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
         assertEquals(listOf("01:00", "00:05", "01:05"), listOf(R.id.total_0, R.id.total_1, R.id.sum).map(::text))
         assertEquals("Stopped", text(R.id.stopped_0))
         assertEquals(View.GONE, view.findViewById<View>(R.id.timer_0).visibility)
@@ -251,7 +252,7 @@ class TrackWidgetTest {
         assertTrue(counted(view, R.id.total_running_0) - (sinceMidnight + 60) in 0..5)
         assertTrue(counted(view, R.id.sum_running) - (sinceMidnight + 65) in 0..5)
         assertEquals("Now %s", view.findViewById<Chronometer>(R.id.timer_0).format)
-        assertEquals("00:05", view.findViewById<TextView>(R.id.total_1).text.trim().toString())
+        assertEquals("00:05", view.findViewById<TextView>(R.id.total_1).text.toString())
     }
 
     /** Lays the widget out in a 3x1 cell and returns the box of each view inside it. */
@@ -278,26 +279,48 @@ class TrackWidgetTest {
 
     @Test
     fun `starting or stopping a timer moves no name, total or sum`() {
-        val stopped = boxes(R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_0, R.id.total_1, R.id.sum)
+        val stopped = boxes(R.id.name_0, R.id.name_1, R.id.total_0, R.id.total_1, R.id.sum)
         store.toggle(0)
-        val first = boxes(
-            R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_running_0, R.id.total_1, R.id.sum_running,
-        )
+        val first = boxes(R.id.name_0, R.id.name_1, R.id.total_running_0, R.id.total_1, R.id.sum_running)
         assertEquals(stopped, first)
         store.toggle(1)
-        val second = boxes(
-            R.id.name_0, R.id.name_1, R.id.icon_0, R.id.icon_1, R.id.total_0, R.id.total_running_1, R.id.sum_running,
-        )
+        val second = boxes(R.id.name_0, R.id.name_1, R.id.total_0, R.id.total_running_1, R.id.sum_running)
         assertEquals(stopped, second)
+    }
+
+    @Test
+    fun `names, times, totals and the sum are always centered`() {
+        val columns = listOf(
+            R.id.button_0 to listOf(R.id.name_0, R.id.total_0, R.id.total_running_0, R.id.timer_0, R.id.stopped_0),
+            R.id.button_1 to listOf(R.id.name_1, R.id.total_1, R.id.total_running_1, R.id.timer_1, R.id.stopped_1),
+            R.id.open_app to listOf(R.id.sum, R.id.sum_running, R.id.sum_label),
+        )
+        fun check() {
+            val view = widget()
+            for ((column, ids) in columns) for (id in ids) {
+                val text = view.findViewById<TextView>(id)
+                if (text.visibility != View.VISIBLE) continue
+                assertEquals(Gravity.CENTER, text.gravity)
+                val (outer, inner) = boxes(column, id)
+                assertEquals(outer.exactCenterX(), inner.exactCenterX())
+                // Blanks around a time would push it aside, above all when it reaches one hour.
+                assertEquals(text.text.trim().toString(), text.text.toString())
+                if (text is Chronometer) assertTrue(text.format in listOf(null, "Now %s"))
+            }
+        }
+        check()
+        store.toggle(0)
+        check()
+        store.toggle(1)
+        check()
     }
 
     @Test
     fun `a total is written the same way stopped and running`() {
         for (seconds in listOf(0L, 59L, 2_710L, 3_599L, 3_600L, 11_560L)) {
             val chronometer = Chronometer(context)
-            if (seconds < 3600) chronometer.format = "\u2007\u2008%s"
             chronometer.base = SystemClock.elapsedRealtime() - seconds * 1000
-            assertEquals(chronometer.text.toString(), TrackWidget.widgetTime(seconds))
+            assertEquals(chronometer.text.toString(), formatDuration(seconds))
         }
     }
 
@@ -310,7 +333,7 @@ class TrackWidgetTest {
         TrackWidget.refresh(context)
         assertNull(store.running())
         assertEquals(listOf(overnight), store.sessions())
-        assertEquals("00:00", widget().findViewById<TextView>(R.id.total_0).text.trim().toString())
+        assertEquals("00:00", widget().findViewById<TextView>(R.id.total_0).text.toString())
     }
 
     @Test

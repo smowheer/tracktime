@@ -5,7 +5,7 @@ stay in place, so that the eye finds the same thing in the same spot.
 
 ## Status
 
-Approved by Smowheer on 2026-12-31
+Approved by Smowheer on 2027-01-01
 
 ## Goal
 
@@ -18,6 +18,7 @@ Approved by Smowheer on 2026-12-31
 - AC-3: Names, times, and totals are readable without being cut off, with the owner's own employer names.
 - AC-4: Today's totals of both employers and their sum are on one line, whether or not a timer runs.
 - AC-5: Starting or stopping a timer does not move any name, total, or sum.
+- AC-6: Names, times, totals, and the sum are always centered, also when a time reaches one hour.
 
 ## Verification
 
@@ -26,3 +27,4 @@ Approved by Smowheer on 2026-12-31
 - AC-3: Unverified: needs a look at the owner's phone.
 - AC-4: Test `totals and sum are on one line, running or not` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
 - AC-5: Test `starting or stopping a timer moves no name, total or sum` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-6: Test `names, times, totals and the sum are always centered` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)

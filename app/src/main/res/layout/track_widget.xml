@@ -16,7 +16,7 @@
         android:background="@drawable/button_idle"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="6dp">
+        android:paddingHorizontal="4dp">
 
         <TextView
             android:id="@+id/name_0"
@@ -32,28 +32,19 @@
             android:textStyle="bold"
             android:textColor="@color/on_idle" />
 
-        <LinearLayout
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="26dp"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:id="@+id/icon_0"
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_play" />
+            android:layout_height="26dp">
 
             <Chronometer
                 android:id="@+id/total_running_0"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center_vertical|end"
+                android:gravity="center"
                 android:maxLines="1"
-                android:layout_weight="1"
                 android:fontFeatureSettings="tnum"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -61,19 +52,18 @@
 
             <TextView
                 android:id="@+id/total_0"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center_vertical|end"
+                android:gravity="center"
                 android:maxLines="1"
-                android:layout_weight="1"
                 android:fontFeatureSettings="tnum"
                 android:text="@string/preview_time"
                 android:textStyle="bold"
                 android:textColor="@color/on_idle" />
-        </LinearLayout>
+        </FrameLayout>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -115,7 +105,7 @@
         android:background="@drawable/button_idle"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="6dp">
+        android:paddingHorizontal="4dp">
 
         <TextView
             android:id="@+id/name_1"
@@ -131,28 +121,19 @@
             android:textStyle="bold"
             android:textColor="@color/on_idle" />
 
-        <LinearLayout
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="26dp"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:id="@+id/icon_1"
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_play" />
+            android:layout_height="26dp">
 
             <Chronometer
                 android:id="@+id/total_running_1"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center_vertical|end"
+                android:gravity="center"
                 android:maxLines="1"
-                android:layout_weight="1"
                 android:fontFeatureSettings="tnum"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -160,19 +141,18 @@
 
             <TextView
                 android:id="@+id/total_1"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:autoSizeMaxTextSize="16sp"
                 android:autoSizeMinTextSize="8sp"
                 android:autoSizeTextType="uniform"
-                android:gravity="center_vertical|end"
+                android:gravity="center"
                 android:maxLines="1"
-                android:layout_weight="1"
                 android:fontFeatureSettings="tnum"
                 android:text="@string/preview_time"
                 android:textStyle="bold"
                 android:textColor="@color/on_idle" />
-        </LinearLayout>
+        </FrameLayout>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -213,7 +193,7 @@
         android:contentDescription="@string/open_app"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="4dp">
+        android:paddingHorizontal="2dp">
 
         <ImageView
             android:layout_width="20dp"
