@@ -20,7 +20,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
+            android:gravity="center_vertical"
             android:maxLines="1"
+            android:minHeight="24dp"
             android:textColor="?android:attr/textColorPrimary"
             android:textSize="16sp" />
 
