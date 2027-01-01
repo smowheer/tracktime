@@ -1,7 +1,7 @@
 # REQ-0011: Summarize each day in the history
 
-The list of tracked times shall be grouped by day, with a summary for each day, so that a past day's
-totals can be read at a glance, for example when keeping the books the day after.
+The list of tracked times shall be grouped by day, with a summary for each day, so that the time
+worked and the time spent on breaks can be read at a glance, also the day after.
 
 ## Status
 
@@ -17,7 +17,9 @@ Proposed
 - AC-2: When the app opens, today's entries are shown and past days show only their summary.
 - AC-3: Tapping a day's summary shows or hides its entries.
 - AC-4: While a timer runs, today's summary includes the running time and counts up.
-- AC-5: An entry that crosses midnight is listed and counted in full on the day it started.
+- AC-5: Each day's summary shows the break time: the time between the day's first start and last stop in
+  which no timer ran.
+- AC-6: While no timer runs, the time since the last stop does not count as a break yet.
 
 ## Verification
 
@@ -26,3 +28,4 @@ Proposed
 - AC-3: Unverified: not built yet.
 - AC-4: Unverified: not built yet.
 - AC-5: Unverified: not built yet.
+- AC-6: Unverified: not built yet.

@@ -5,7 +5,7 @@ reachable from the widget.
 
 ## Status
 
-Approved by Smowheer on 2026-12-31
+Proposed
 
 ## Goal
 
@@ -21,6 +21,8 @@ Approved by Smowheer on 2026-12-31
 - AC-6: A single entry can be deleted, after a confirmation, without changing the others.
 - AC-7: A running timer can be discarded from the list, without saving an entry.
 - AC-8: The employer and start of a running timer can be corrected.
+- AC-9: A change that makes an entry cross midnight is refused, and the saved entry stays as it was. An
+  entry may end exactly at midnight.
 
 ## Verification
 
@@ -32,3 +34,4 @@ Approved by Smowheer on 2026-12-31
 - AC-6: Test `deleting asks first and removes only that entry` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-7: Test `running timer can be discarded from the list` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-8: Test `running timer can be corrected or discarded` in [widget tests](../../app/src/test/java/io/github/smowheer/tracktime/TrackWidgetTest.kt)
+- AC-9: Unverified: not built yet.

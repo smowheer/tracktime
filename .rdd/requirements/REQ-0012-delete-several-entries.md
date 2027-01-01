@@ -1,6 +1,6 @@
 # REQ-0012: Delete several entries at once
 
-Several incorrect entries shall be deletable in one go, instead of one by one.
+Several incorrect entries shall be deletable in one go.
 
 ## Status
 
