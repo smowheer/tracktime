@@ -5,7 +5,7 @@ stay in place, so that the eye finds the same thing in the same spot.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-01
 
 ## Goal
 
