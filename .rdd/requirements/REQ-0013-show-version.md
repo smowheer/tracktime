@@ -4,7 +4,7 @@ The app shall show which version is installed, so that the user can tell whether
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 
