@@ -24,8 +24,8 @@
     <string name="running_since">since %1$s</string>
     <string name="settings">Settings</string>
     <string name="open_app">Open Tracktime to see and edit times</string>
-    <string name="edit_hint">Tap a day to open it. Tap an entry to edit it, or hold it to select several.</string>
-    <string name="select_hint">Tap entries to add or remove them.</string>
+    <string name="edit_hint">Tap a day to open it, or an entry to edit it. Hold an entry or a day to select and delete.</string>
+    <string name="select_hint">Tap entries to add or remove them, or hold a day to add the whole day.</string>
     <string name="selected">%1$d selected</string>
     <plurals name="delete_selected_confirm">
         <item quantity="one">Delete %1$d entry? This cannot be undone.</item>
