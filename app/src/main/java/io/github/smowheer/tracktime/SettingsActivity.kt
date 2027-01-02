@@ -14,6 +14,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Switch
+import android.widget.TextView
 
 /** Names, colors and other settings for the widget. */
 class SettingsActivity : Activity() {
@@ -57,6 +58,9 @@ class SettingsActivity : Activity() {
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
+
+        findViewById<TextView>(R.id.version).text =
+            getString(R.string.version, packageManager.getPackageInfo(packageName, 0).versionName)
     }
 
     override fun onPause() {
