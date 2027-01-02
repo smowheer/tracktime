@@ -9,8 +9,8 @@ The widget is 3 cells wide and 1 high. Each button shows that employer's total f
 current timer or "Stopped". The pencil on the right shows the sum of both on the same line. It
 opens the app, which lists the tracked times by day. Each day shows its total per employer, their sum, and the time
 spent on breaks. Tap a day to show or hide its entries. Tap an entry to change its employer, start or
-end, or to delete it, and hold one to select several and delete them together. In the app's settings you can name the buttons, pick their colors, hide today's totals,
-add the widget to the home screen, and delete all tracked times. The installed version is shown at the bottom of the settings.
+end, or to delete it, and hold one to select several and delete them together. In the app's settings you can name the buttons, pick their colors,
+add the widget to the home screen, and delete all tracked times. The installed version is shown at the top of the settings.
 The app has no internet access. If the phone's own backup is on, Android may include the tracked times
 in it. Android 8.0 or later is required.
 

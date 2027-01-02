@@ -46,12 +46,6 @@ class TimeStore(private val context: Context) {
         prefs.edit().putInt("color_$tracker", color.ordinal).commit()
     }
 
-    var showToday: Boolean
-        get() = prefs.getBoolean(SHOW_TODAY, true)
-        set(value) {
-            prefs.edit().putBoolean(SHOW_TODAY, value).commit()
-        }
-
     /** Deletes every tracked time, the running one included. Names and settings stay. */
     @Synchronized
     fun deleteTimes() {
@@ -158,7 +152,6 @@ class TimeStore(private val context: Context) {
         const val TRACKERS = 2
         private const val RUNNING = "running_tracker"
         private const val STARTED = "running_since"
-        private const val SHOW_TODAY = "show_today"
         private const val SESSIONS = "sessions"
     }
 }

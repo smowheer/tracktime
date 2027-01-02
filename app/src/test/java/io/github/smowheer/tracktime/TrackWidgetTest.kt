@@ -130,14 +130,14 @@ class TrackWidgetTest {
     }
 
     @Test
-    fun `today's time can be hidden`() {
-        store.showToday = false
-        assertEquals("Start", widget().findViewById<TextView>(R.id.total_0).text.toString())
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_row).visibility)
+    fun `totals show even if an older version had hidden them`() {
+        RuntimeEnvironment.getApplication().getSharedPreferences("tracktime", 0)
+            .edit().putBoolean("show_today", false).commit()
         store.toggle(0, System.currentTimeMillis() - 1_000)
         assertTrue(counted(widget(), R.id.total_running_0) in 1..5)
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.timer_0).visibility)
-        assertEquals(View.GONE, widget().findViewById<View>(R.id.sum_row).visibility)
+        assertTrue(counted(widget(), R.id.sum_running) in 1..5)
+        assertEquals(View.VISIBLE, widget().findViewById<View>(R.id.timer_0).visibility)
+        assertEquals(View.VISIBLE, widget().findViewById<View>(R.id.sum_row).visibility)
     }
 
     @Test

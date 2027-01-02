@@ -123,28 +123,18 @@ class TrackWidget : AppWidgetProvider() {
                 )
 
                 val today = finished[i] + if (active) elapsed else 0
-                if (store.showToday) {
-                    // Today's total, and below it the current timer.
-                    total(ids.totalRunning, ids.total, active, today)
-                    show(ids.timer, active)
-                    show(ids.stopped, !active)
-                    if (active) count(ids.timer, elapsed, context.getString(R.string.now_running))
-                    else views.setChronometer(ids.timer, 0, null, false)
-                } else {
-                    // Only the current timer, in the place of the total.
-                    total(ids.totalRunning, ids.total, active, elapsed)
-                    if (!active) views.setTextViewText(ids.total, context.getString(R.string.start_short))
-                    show(ids.timer, false)
-                    show(ids.stopped, false)
-                }
+                // Today's total, and below it the current timer.
+                total(ids.totalRunning, ids.total, active, today)
+                show(ids.timer, active)
+                show(ids.stopped, !active)
+                if (active) count(ids.timer, elapsed, context.getString(R.string.now_running))
+                else views.setChronometer(ids.timer, 0, null, false)
 
                 views.setOnClickPendingIntent(ids.button, togglePendingIntent(context, i))
             }
 
             // The sum of both employers, under the pencil.
             total(R.id.sum_running, R.id.sum, running != null, finished.sum() + elapsed)
-            show(R.id.sum_row, store.showToday)
-            show(R.id.sum_label, store.showToday)
             views.setOnClickPendingIntent(R.id.open_app, openAppPendingIntent(context))
             return views
         }

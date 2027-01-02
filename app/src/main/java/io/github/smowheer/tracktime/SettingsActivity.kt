@@ -13,10 +13,9 @@ import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.Switch
 import android.widget.TextView
 
-/** Names, colors and other settings for the widget. */
+/** Names and colors of the buttons, and a few other actions. */
 class SettingsActivity : Activity() {
     private lateinit var store: TimeStore
     private lateinit var nameFields: List<EditText>
@@ -28,14 +27,6 @@ class SettingsActivity : Activity() {
         nameFields = listOf(findViewById(R.id.edit_name_0), findViewById(R.id.edit_name_1))
         nameFields.forEachIndexed { i, field -> field.setText(store.name(i)) }
         showColors()
-
-        findViewById<Switch>(R.id.show_today).apply {
-            isChecked = store.showToday
-            setOnCheckedChangeListener { _, checked ->
-                store.showToday = checked
-                TrackWidget.refresh(this@SettingsActivity)
-            }
-        }
 
         val manager = AppWidgetManager.getInstance(this)
         findViewById<Button>(R.id.add_widget).apply {
