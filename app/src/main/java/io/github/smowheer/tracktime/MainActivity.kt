@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter
 
 /**
  * The tracked times, grouped by day. Tapping a day shows or hides its entries. Tapping an entry edits
- * or deletes it, and holding one starts selecting several to delete.
+ * or deletes it, and holding one starts selecting several to delete. Holding a day selects all of its.
  */
 class MainActivity : Activity() {
     private lateinit var store: TimeStore
@@ -132,6 +132,12 @@ class MainActivity : Activity() {
             // Nothing out of sight stays selected.
             if (open) selected.removeAll(day.sessions.toSet())
             showDays()
+        }
+        row.setOnLongClickListener {
+            opened[day.date] = true
+            selected.addAll(day.sessions)
+            showDays()
+            true
         }
         list.addView(row)
         showSummary(row, day)

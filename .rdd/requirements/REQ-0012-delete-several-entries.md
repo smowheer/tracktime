@@ -4,7 +4,7 @@ Several incorrect entries shall be deletable in one go.
 
 ## Status
 
-Approved by Smowheer on 2027-01-01
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 
@@ -18,6 +18,7 @@ Approved by Smowheer on 2027-01-01
 - AC-4: Only the selected entries are deleted.
 - AC-5: Selecting can be cancelled without changing anything.
 - AC-6: Hiding a day's entries also unselects them, so nothing out of sight is deleted.
+- AC-7: Holding a day opens it and selects all of its entries. A running timer is not selected.
 
 ## Verification
 
@@ -27,3 +28,4 @@ Approved by Smowheer on 2027-01-01
 - AC-4: Test `selected entries are deleted together after one confirmation` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-5: Test `selecting can be cancelled` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
 - AC-6: Test `closing a day unselects its entries` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)
+- AC-7: Test `holding a day selects all its entries but not the running timer` in [app tests](../../app/src/test/java/io/github/smowheer/tracktime/MainActivityTest.kt)

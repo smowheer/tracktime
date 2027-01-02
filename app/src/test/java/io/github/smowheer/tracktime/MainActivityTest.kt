@@ -250,6 +250,27 @@ class MainActivityTest {
     }
 
     @Test
+    fun `holding a day selects all its entries but not the running timer`() {
+        trackThree()
+        store.toggle(0)
+        store.toggle(1) // Today has one entry and a running timer.
+        val activity = open()
+        val today = store.sessions().last()
+        days(activity)[1].performLongClick()
+        assertEquals("3 selected", title(activity))
+        assertEquals(listOf(false, false, true, true, true), rows(activity).map { it.isSelected })
+        activity.findViewById<View>(R.id.delete_selection).performClick()
+        idle()
+        press(ShadowAlertDialog.getLatestDialog() as AlertDialog, AlertDialog.BUTTON_POSITIVE)
+        assertEquals(listOf(today), store.sessions())
+
+        days(activity)[0].performLongClick()
+        assertEquals("1 selected", title(activity))
+        assertEquals(listOf(false, true), rows(activity).map { it.isSelected })
+        assertEquals(1, store.running()?.tracker)
+    }
+
+    @Test
     fun `closing a day unselects its entries`() {
         trackThree()
         val activity = openDay()
