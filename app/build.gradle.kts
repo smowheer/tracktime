@@ -15,9 +15,9 @@ android {
         applicationId = "io.github.smowheer.tracktime"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
+        versionCode = 18
         // MAJOR.MINOR.PATCH, see .rdd/adrs/ADR-0006-semantic-versioning.md
-        versionName = "1.0.0"
+        versionName = "0.17.0"
     }
 
     signingConfigs {

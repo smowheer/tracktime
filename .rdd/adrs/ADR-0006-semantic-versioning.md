@@ -14,12 +14,14 @@ This app has none, so the three numbers need a meaning for the person who instal
 
 ## Decision
 
-Name versions MAJOR.MINOR.PATCH, starting with 1.0.0. Each APK that is handed out raises one number and
-sets the numbers after it to 0:
+Name versions MAJOR.MINOR.PATCH and stay below 1.0.0 while the app is not settled, continuing with
+0.17.0. Each APK that is handed out raises one number:
 
-- MAJOR: updating takes more than installing the APK, such as setting something up again.
-- MINOR: something in the app is new, changed or removed.
+- MINOR: something in the app is new, changed or removed. PATCH goes back to 0.
 - PATCH: only mistakes are fixed.
+
+The version becomes 1.0.0 when the owner says the app is settled. What raises MAJOR after that is decided
+then.
 
 Android's version code stays a plain counter that goes up by one with each APK.
 
@@ -30,8 +32,8 @@ Android's version code stays a plain counter that goes up by one with each APK.
 
 ## Alternatives considered
 
-- Starting at 0.17.0 would mark the app as unfinished, but it is already in use.
-- Counting on with 0.17 needs no choice, but says nothing about the change.
+- Starting at 1.0.0 would fit an app that is already in use, but the owner does not consider it settled.
+- Counting on with two numbers needs no choice, but says nothing about the change.
 
 ## Related requirements
 
