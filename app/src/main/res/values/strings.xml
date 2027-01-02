@@ -8,7 +8,6 @@
     <string name="today_label">Today</string>
     <string name="now_running">Now %s</string>
     <string name="stopped">Stopped</string>
-    <string name="start_short">Start</string>
     <string name="start_name">Start %1$s</string>
     <string name="stop_name">Stop %1$s</string>
     <string name="widget_description">Start and stop two timers</string>
@@ -16,7 +15,7 @@
     <string name="name_hint">Name</string>
     <string name="add_widget">Add widget to home screen</string>
     <string name="color_of">%1$s, button color %2$d</string>
-    <string name="show_today">Show today\'s totals on the widget</string>
+    <string name="version">Version %1$s</string>
     <string name="delete_times">Delete all tracked times</string>
     <string name="delete_confirm">Delete all tracked times? This also stops a running timer and cannot be undone.</string>
     <string name="delete">Delete</string>

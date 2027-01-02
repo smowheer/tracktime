@@ -272,6 +272,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `settings show the installed version`() {
+        val app = RuntimeEnvironment.getApplication()
+        shadowOf(app.packageManager).getInternalMutablePackageInfo(app.packageName).versionName = "9.87"
+        val settings = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        assertEquals("Version 9.87", settings.findViewById<TextView>(R.id.version).text.toString())
+    }
+
+    @Test
     fun `settings screen opens`() {
         Robolectric.buildActivity(SettingsActivity::class.java).setup().pause()
         assertEquals("Employer 1", store.name(0))

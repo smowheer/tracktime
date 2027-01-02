@@ -41,6 +41,7 @@ assigned a runner to an earlier check and the owner had it removed. Run
 - [REQ-0010: Stop a running timer at midnight](requirements/REQ-0010-stop-at-midnight.md)
 - [REQ-0011: Summarize each day in the history](requirements/REQ-0011-history-by-day.md)
 - [REQ-0012: Delete several entries at once](requirements/REQ-0012-delete-several-entries.md)
+- [REQ-0013: Show the app version](requirements/REQ-0013-show-version.md)
 
 ## ADRs
 

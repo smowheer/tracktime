@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.smowheer.tracktime"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.13"
+        versionCode = 15
+        versionName = "0.15"
     }
 
     signingConfigs {
